@@ -7,8 +7,18 @@
 
     const articlesDataBase = [
         {
+            articleTitle: "How A Bank Keeps Fraud Model Training Under 50 GB Of Traffic",
+            articleDescription: "Exponents. A bank's fraud model is trained on a large dataset, but the training traffic is kept under 50 GB. This problem shows how a single division turns a raw count into a share of the sample, and how that share supports a decision about the training data",
+            articleHref: "/a/how-a-bank-keeps-fraud-model-training-under-50-gb-of-traffic.html"
+        },
+        {
+            articleTitle: "Two Edge Gateways, One Wind Turbine, And The Day It Goes Dark",
+            articleDescription: "Probability.A wind turbine's output is measured by two edge gateways, and the day one of them goes dark is the day the team has to recover the missing data",
+            articleHref: "/a/two-edge-gateways-one-wind-turbine-and-the-day-it-goes-dark.html"
+        },
+        {
             articleTitle: "The Routing Choice That Sends Most Requests To The Paid Tier Endpoint",
-            articleDescription: "Cloud teams route traffic to a paid tier endpoint, and the routing choice decides how many requests land there",
+            articleDescription: "Probability.Cloud teams route traffic to a paid tier endpoint, and the routing choice decides how many requests land there",
             articleHref: "/a/the-routing-choice-that-sends-most-requests-to-the-paid-tier-endpoint.html"
         },
         {

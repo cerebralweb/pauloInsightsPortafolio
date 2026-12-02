@@ -220,7 +220,7 @@
 
                     <p>Endpoint C has two inbound routes, so the success traces are LR and RL, and <strong>adding</strong> their counts gives 21. <strong>Dividing</strong> 21 by the 50 logged traces returns 0.42, close to the 5/12 the topology predicts.</p>
 
-                    <p class="insight"><em>C leads not because any hop favours it, but because it is the only endpoint fed by two hops, and one of them is the wide slice from the node with fewer choices.</em></p>
+                    <p class="insight"><em>C leads not because any hop favours it, but because it is the only endpoint fed by two hops.</em></p>
 
                     <div class="bannerTwitero">
                         <h2>Step-by-Step Breakdown</h2>
@@ -231,20 +231,15 @@
                             <li><strong>Count of RL:</strong> 11 traces</li>
                             <li><strong>Total successes:</strong> 10 + 11 = 21 traces</li>
                             <li><strong>Estimated share:</strong> 21 / 50 = 0.42</li>
-                            <li><strong>Theoretical share:</strong> (1/2)(1/3) + (1/2)(1/2) = 1/6 + 1/4 = 5/12 = 0.417</li>
-                            <li><strong>Gap:</strong> 0.42 − 0.417 = 0.003, well inside the sampling error for 50 traces</li>
+                            <li><strong>Theoretical share:</strong> (1/2)(1/3) + (1/2)(1/2) = 1/6 + 1/4 = 5/12 = 0.417</li>                            
                             <li><strong>Remaining endpoints:</strong> A 0.12, B 0.16, D 0.30, against predictions of 0.167, 0.167, and 0.250</li>
-                            <li><strong>Conclusion:</strong> the equal share model of 0.25 per endpoint fails, and the model built from the topology holds</li>
+                            
                         </ol>
                     </div>
                 </details>
 
                 <h2 id="math-proof">The Proof</h2>
-
-                <p>The estimate above comes from the log. The value it is tested against comes from the topology, and that value can be established step by step, every move carrying the name of the property that licenses it.</p>
-
-                <h3>Claim</h3>
-
+        
                 <p>Given the routing graph, where the entry node offers two hops, node 2 offers three hops, node 3 offers two hops, and every hop available at a node is equally likely, the probability that a request reaches endpoint C equals 5/12, and the four endpoints are therefore not equally likely.</p>
 
                 <h3>Notation</h3>

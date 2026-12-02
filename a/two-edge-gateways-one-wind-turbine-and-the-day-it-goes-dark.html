@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="A wind turbine reports to GE Predix through two edge gateways. A simulation, a proof, a Python program, and a Claude skill estimate the chance that both gateways fail on the same day.">
+    <meta name="keywords" content="probability, simulation, independent events, multiplication rule, industrial IoT, edge gateway, GE Predix, Siemens MindSphere, Python, Claude skills">
+    <meta name="author" content="C. L. Palacios" />
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1EN9K2MZT9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-1EN9K2MZT9');
+    </script>
+
+    <link rel="stylesheet" href="/css/postStyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;1,200;1,300;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,900;1,900&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>let myCanonical = "https://www.clpalacios.in/a/two-edge-gateways-one-wind-turbine-and-the-day-it-goes-dark.html";</script>
+    <link rel="canonical" href="https://www.clpalacios.in/a/two-edge-gateways-one-wind-turbine-and-the-day-it-goes-dark.html" />
+
+    <title>Two Edge Gateways, One Wind Turbine, and the Day It Goes Dark</title>
+
+    <div>
+        <link rel="apple-touch-icon" sizes="180x180" href="https://www.clpalacios.in/favicon/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="https://www.clpalacios.in/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="https://www.clpalacios.in/favicon/favicon-16x16.png">
+        <link rel="manifest" href="https://www.clpalacios.in/favicon/site.webmanifest">
+        <link rel="mask-icon" href="https://www.clpalacios.in/favicon/safari-pinned-tab.svg" color="#5bbad5">
+        <link rel="shortcut icon" href="https://www.clpalacios.in/favicon/favicon.ico">
+        <meta name="apple-mobile-web-app-title" content="https://www.clpalacios.in">
+        <meta name="application-name" content="https://www.clpalacios.in">
+        <meta name="msapplication-TileColor" content="#2b5797">
+        <meta name="msapplication-config" content="https://www.clpalacios.in/favicon/browserconfig.xml">
+        <meta name="theme-color" content="#ffffff">
+    </div>
+</head>
+<body>
+    <header id="us-hexis-top-Nav"></header>
+    <script src="/js/us-hexis-top-Nav.js"></script>
+
+    <main class="contenedorMain">
+
+        <div class="titleFlexContainer">
+            <div class="shareInTitleFlex" id="randomQuote">
+                <p><a id="shareTweet" class="class2" target="_blank" href=""> Tweet it! </a></p>
+                <p id="quoteIntoHtml"> </p>
+                <a id="newQuote" class="class2" href=""> New Quote </a>
+                <script src="/js/randomQuote.js"></script>
+            </div>
+            <div class="articleTitleInFlex">
+                <h3>Oct 28, 2026 <code id="my_social_media"></code></h3>
+                <h1 itemtype="about" itemtype="headline" class="titulosMainForArticles">
+                    TWO EDGE GATEWAYS, ONE WIND TURBINE, AND THE DAY IT GOES DARK
+                </h1>
+            </div>
+        </div>
+
+        <div class="articleFlexContainer">
+
+            <div class="flex_LeftColumnContainerInArticle">
+                <div class="articleInfoInTheFlexContainer" id="us-infoArticle"></div>
+                <div class="webInfoInTheFlexContainer" id="us-fromTheWeb"></div>
+                <script src="/js/us-fromTheWeb.js"></script>
+                <div class="extraInfoInTheFlexContainerIzq" id="contenedorOcultoIzquierda"></div>
+            </div>
+            <script src="/js/us-infoArticle.js"></script>
+
+            <div class="flex_RightColumnContainerInArticle">
+                <div class="newsletterInTheFlexContainer" id="us-newsletter"></div>
+                <div class="extraInfoInTheFlexContainerDerecha" id="contenedorOcultoDerecha"></div>
+            </div>
+            <script src="/js/us-newsletter.js"></script>
+
+            <article itemscope itemtype="http://schema.org/Article"
+                itemprop="articleBody" class="articleInTheFlexContainer">
+
+<p id="business-problem"><em><span style="color: rgb(248, 156, 8);">In this article ❧ </span>
+    Industrial platforms sell uptime, and a turbine that stops reporting hides the data that prevents a failure. Vendors add a second gateway so one fault does not cut the stream, and the value of that backup depends on how often both parts fail on the same day. <dfn>This article estimates that chance with a simulation, proves the exact value step by step, and packages the method as a Python program and a Claude skill.</dfn></em></p>
+
+<div class="publicidadEnArticulo" id="oculto_publicidadEnArticulo"></div>
+<script src="/js/us-publicidadEnArticulo.js"></script>
+
+<h2 id="math-answer">The Problem</h2>
+
+<p>A wind turbine streams condition data to GE Predix through two edge gateways. Siemens MindSphere, the competing industrial platform, uses the same dual gateway pattern. The turbine keeps reporting if one gateway fails, but goes dark if both gateways fail. The gateways function independently of one another. On any given day, the probability of a failure is 0.10 for each gateway.</p>
+<p>Design a simulation to estimate the probability that the turbine goes dark on the next operating day. Draw one digit from 0 to 9 per gateway, and let 0 stand for a failure. Each pair of digits is one trial, one operating day. A trial counts as a success when both digits are 0.</p>
+
+<div id="turbine-sim" style="margin: 1.5em 0; padding: 14px; border: 3px solid #23294a; background: #f3f5f9; font-family: 'Source Sans Pro', sans-serif;">
+    <canvas id="sim-canvas" width="160" height="90" style="display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; border: 3px solid #23294a; background: #2e3a6b;" aria-label="Pixel scene of a wind turbine sending data through two gateways to the cloud"></canvas>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+        <button type="button" id="btn-day" style="font: 600 15px 'Source Sans Pro', sans-serif; padding: 6px 12px; border: 3px solid #23294a; background: #3bb3a3; color: #10151f; cursor: pointer;">Run one day</button>
+        <button type="button" id="btn-50" style="font: 600 15px 'Source Sans Pro', sans-serif; padding: 6px 12px; border: 3px solid #23294a; background: #e8edf2; color: #10151f; cursor: pointer;">Run 50 days</button>
+        <button type="button" id="btn-1000" style="font: 600 15px 'Source Sans Pro', sans-serif; padding: 6px 12px; border: 3px solid #23294a; background: #e8edf2; color: #10151f; cursor: pointer;">Run 1,000 days</button>
+        <button type="button" id="btn-reset" style="font: 600 15px 'Source Sans Pro', sans-serif; padding: 6px 12px; border: 3px solid #23294a; background: #ffffff; color: #10151f; cursor: pointer;">Reset</button>
+    </div>
+
+    <label for="fail-slider" style="display: block; margin-top: 12px; font-size: 15px; color: #23294a;">Failure chance per gateway <strong id="fail-value">0.10</strong></label>
+    <input type="range" id="fail-slider" min="0.01" max="0.50" step="0.01" value="0.10" style="width: 100%; max-width: 360px;">
+
+    <p id="sim-stats" style="margin: 10px 0 6px; font-size: 16px; color: #10151f;" aria-live="polite"></p>
+
+    <div id="day-grid" style="display: grid; grid-template-columns: repeat(25, 1fr); gap: 2px; max-width: 500px;" aria-label="The last 100 simulated days"></div>
+    <p style="margin: 6px 0 0; font-size: 14px; color: #3a4060;">
+        <span style="display: inline-block; width: 10px; height: 10px; background: #3bb3a3; border: 1px solid #23294a;"></span> both gateways up
+        &nbsp; <span style="display: inline-block; width: 10px; height: 10px; background: #e3a33b; border: 1px solid #23294a;"></span> one gateway down
+        &nbsp; <span style="display: inline-block; width: 10px; height: 10px; background: #c6423e; border: 1px solid #23294a;"></span> turbine dark
+    </p>
+</div>
+
+<script>
+(function () {
+    var canvas = document.getElementById("sim-canvas");
+    var ctx = canvas.getContext("2d");
+    var slider = document.getElementById("fail-slider");
+    var failLabel = document.getElementById("fail-value");
+    var stats = document.getElementById("sim-stats");
+    var grid = document.getElementById("day-grid");
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var C = {
+        sky1: "#2e3a6b", sky2: "#3f4f8c", sky3: "#5a6aa8", hill: "#3f6b3a", grass: "#55894b",
+        white: "#e8edf2", shade: "#a9b3c2", ink: "#10151f", ok: "#3bb3a3", one: "#e3a33b",
+        dark: "#c6423e", cloud: "#f3f5f9", wire: "#7d8bb8", packet: "#f5e26b", off: "#4a5070"
+    };
+
+    var font = {
+        P: ["111","101","111","100","100"], R: ["111","101","110","101","101"],
+        E: ["111","100","110","100","111"], D: ["110","101","101","101","110"],
+        I: ["111","010","010","010","111"], X: ["101","101","010","101","101"],
+        A: ["010","101","111","101","101"], K: ["101","101","110","101","101"],
+        G: ["111","100","101","101","111"], "1": ["010","110","010","010","111"],
+        "2": ["111","001","111","100","111"]
+    };
+
+    var state = { days: 0, darkDays: 0, history: [], g1: true, g2: true, angle: 0, phase: 0 };
+
+    function px(x, y, w, h, color) { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); }
+
+    function text(str, x, y, color) {
+        for (var i = 0; i < str.length; i++) {
+            var glyph = font[str[i]];
+            if (glyph) {
+                for (var r = 0; r < 5; r++) {
+                    for (var c = 0; c < 3; c++) {
+                        if (glyph[r][c] === "1") { px(x + c, y + r, 1, 1, color); }
+                    }
+                }
+            }
+            x += 4;
+        }
+    }
+
+    function line(x0, y0, x1, y1, color) {
+        var steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+        for (var i = 0; i <= steps; i++) {
+            var t = steps === 0 ? 0 : i / steps;
+            px(Math.round(x0 + (x1 - x0) * t), Math.round(y0 + (y1 - y0) * t), 1, 1, color);
+        }
+    }
+
+    function packet(x0, y0, x1, y1, t) {
+        px(Math.round(x0 + (x1 - x0) * t) - 1, Math.round(y0 + (y1 - y0) * t) - 1, 2, 2, C.packet);
+    }
+
+    function gateway(x, y, up, label) {
+        px(x, y, 14, 10, C.ink);
+        px(x + 1, y + 1, 12, 8, up ? C.ok : C.dark);
+        text(label, x + 3, y + 3, C.ink);
+        px(x + 11, y + 2, 1, 1, up ? C.packet : C.ink);
+    }
+
+    function draw() {
+        var dark = !state.g1 && !state.g2;
+        px(0, 0, 160, 30, C.sky1);
+        px(0, 30, 160, 20, C.sky2);
+        px(0, 50, 160, 20, C.sky3);
+        px(0, 70, 160, 20, C.hill);
+        px(0, 76, 160, 14, C.grass);
+
+        px(108, 12, 30, 10, C.cloud);
+        px(104, 16, 40, 10, C.cloud);
+        px(114, 8, 16, 6, C.cloud);
+        text("PREDIX", 112, 17, C.sky1);
+
+        line(34, 60, 64, 42, C.wire);
+        line(34, 60, 64, 66, C.wire);
+        line(78, 42, 112, 26, C.wire);
+        line(78, 66, 120, 26, C.wire);
+
+        px(26, 30, 3, 50, C.white);
+        px(28, 30, 1, 50, C.shade);
+        px(31, 58, 5, 6, C.ink);
+        px(32, 59, 3, 4, dark ? C.dark : C.ok);
+
+        px(23, 25, 8, 5, C.white);
+        px(30, 26, 2, 3, dark ? C.dark : C.packet);
+        var hx = 27, hy = 27;
+        for (var b = 0; b < 3; b++) {
+            var a = state.angle + b * (2 * Math.PI / 3);
+            line(hx, hy, Math.round(hx + Math.cos(a) * 17), Math.round(hy + Math.sin(a) * 17), C.white);
+        }
+        px(hx - 1, hy - 1, 3, 3, C.shade);
+
+        gateway(64, 37, state.g1, "G1");
+        gateway(64, 61, state.g2, "G2");
+
+        var t = state.phase;
+        if (state.g1) {
+            if (t < 0.5) { packet(34, 60, 64, 42, t * 2); } else { packet(78, 42, 112, 26, (t - 0.5) * 2); }
+        }
+        if (state.g2) {
+            var t2 = (t + 0.5) % 1;
+            if (t2 < 0.5) { packet(34, 60, 64, 66, t2 * 2); } else { packet(78, 66, 120, 26, (t2 - 0.5) * 2); }
+        }
+
+        if (dark) {
+            px(46, 4, 22, 9, C.ink);
+            text("DARK", 49, 6, C.dark);
+        }
+    }
+
+    function tick() {
+        var dark = !state.g1 && !state.g2;
+        if (!dark && !reduceMotion) {
+            state.angle += 0.08;
+            state.phase = (state.phase + 0.012) % 1;
+        }
+        draw();
+        window.requestAnimationFrame(tick);
+    }
+
+    function failChance() { return parseFloat(slider.value); }
+
+    function runDays(n) {
+        var p = failChance();
+        for (var i = 0; i < n; i++) {
+            state.g1 = Math.random() >= p;
+            state.g2 = Math.random() >= p;
+            state.days += 1;
+            var code = (state.g1 && state.g2) ? 0 : ((state.g1 || state.g2) ? 1 : 2);
+            if (code === 2) { state.darkDays += 1; }
+            state.history.push(code);
+            if (state.history.length > 100) { state.history.shift(); }
+        }
+        render();
+    }
+
+    function render() {
+        var p = failChance();
+        var exact = p * p;
+        var estimate = state.days === 0 ? 0 : state.darkDays / state.days;
+        failLabel.textContent = p.toFixed(2);
+        stats.textContent = state.days === 0
+            ? "Run a day to start. Exact chance of a dark day " + exact.toFixed(4) + "."
+            : "Days " + state.days + ". Dark days " + state.darkDays + ". Simulated chance " + estimate.toFixed(4) + ". Exact chance " + exact.toFixed(4) + ".";
+        grid.innerHTML = "";
+        var colors = [C.ok, C.one, C.dark];
+        for (var i = 0; i < 100; i++) {
+            var cell = document.createElement("span");
+            var code = state.history[i];
+            cell.style.cssText = "display:block; aspect-ratio:1; border:1px solid #23294a; background:" + (code === undefined ? "#ffffff" : colors[code]) + ";";
+            grid.appendChild(cell);
+        }
+    }
+
+    function reset() {
+        state.days = 0; state.darkDays = 0; state.history = []; state.g1 = true; state.g2 = true;
+        render();
+    }
+
+    document.getElementById("btn-day").addEventListener("click", function () { runDays(1); });
+    document.getElementById("btn-50").addEventListener("click", function () { runDays(50); });
+    document.getElementById("btn-1000").addEventListener("click", function () { runDays(1000); });
+    document.getElementById("btn-reset").addEventListener("click", reset);
+    slider.addEventListener("input", reset);
+
+    render();
+    draw();
+    window.requestAnimationFrame(tick);
+})();
+</script>
+
+<p>One run of 50 trials produced a single dark day, trial 49, where both digits were 0. Five other trials showed one gateway down while the turbine kept reporting. The estimate is 1/50, or 0.02. The proof below gives the exact value.</p>
+
+<h3>Mode</h3>
+<p>Compute.</p>
+
+<h3>Setup</h3>
+<p>Each gateway fails with probability 0.10 on a given day, and the two fail independently. The turbine goes dark when both fail. A digit drawn from 0 to 9 models one gateway, with 0 as failure. The run of 50 trials gave 1 day where both digits were 0. Find the exact probability of a dark day and the simulation estimate.</p>
+
+<h3>Notation</h3>
+<ul>
+    <li>d is one random digit, drawn from the ten digits 0 to 9.</li>
+    <li>S is the set of the ten digits, {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}.</li>
+    <li>E is the subset of S that marks failure, {0}.</li>
+    <li>|A| is the count of elements in a set A, so |S| = 10 and |E| = 1.</li>
+    <li>F<sub>i</sub> is the event that gateway i fails, the subscript i ranging over 1 and 2.</li>
+    <li>D is the event that the turbine goes dark.</li>
+    <li>∩ reads and, both events occur.</li>
+    <li>P(A) is the probability of event A.</li>
+    <li>P(D) is the unknown exact probability of a dark day.</li>
+    <li>N is the number of trials, 50.</li>
+    <li>k is the number of successes in the run, 1.</li>
+    <li>p̂ is the simulation estimate, produced in Step 5.</li>
+    <li>X, Y are any two events, and x, y, z, w are any numbers with y, w ≠ 0, used to state a property in general form.</li>
+    <li>⇒ reads implies.</li>
+</ul>
+
+<h3>Step 1. Classical definition of probability</h3>
+<p>Property. Classical definition of probability. For equally likely outcomes, P(A) = |A|/|S|.</p>
+<p>Inference. P(d = 0) = |E|/|S| = 1/10 = 0.10.</p>
+
+<h3>Step 2. Substitution</h3>
+<p>Property. Substitution. x = y ⇒ x may replace y.</p>
+<p>Inference. P(F<sub>i</sub>) = P(d = 0) = 0.10 for i = 1, 2. From line 1.</p>
+
+<h3>Step 3. Multiplication rule for independent events</h3>
+<p>Property. Multiplication rule for independent events. X, Y independent ⇒ P(X ∩ Y) = P(X)P(Y).</p>
+<p>Inference. P(D) = P(F<sub>1</sub> ∩ F<sub>2</sub>) = P(F<sub>1</sub>)P(F<sub>2</sub>) = (0.10)(0.10). From line 2.</p>
+
+<h3>Step 4. Product of fractions</h3>
+<p>Property. Product of fractions. (x/y)(z/w) = xz/(yw).</p>
+<p>Inference. (0.10)(0.10) = (1/10)(1/10) = (1)(1)/((10)(10)) = 1/100 = 0.01. From line 3.</p>
+
+<h3>Step 5. Definition of relative frequency</h3>
+<p>Property. Relative frequency. Successes over trials, x/y for x successes in y trials.</p>
+<p>Inference. p̂ = k/N = 1/50. From the run in Setup.</p>
+
+<h3>Step 6. Multiplicative identity, in fraction form</h3>
+<p>Property. Multiplicative identity. x/y = (x)(z)/((y)(z)) for z ≠ 0, since z/z = 1.</p>
+<p>Inference. p̂ = 1/50 = (1)(2)/((50)(2)) = 2/100 = 0.02. From line 5.</p>
+
+<h3>Verification</h3>
+<p>(0.10)(0.10) = 0.01, matching line 4.<br>(0.02)(50) = 1 = k, matching line 6.</p>
+
+<h3>Answer</h3>
+<p>P(D) = 0.01 and p̂ = 0.02. The exact chance of a dark day is 1 in 100. The 50 trial simulation estimates 2 in 100.</p>
+
+<h2 id="history-version">Historical Background</h2>
+
+<p>In 1777 Georges Louis Leclerc, Comte de Buffon, estimated π by dropping needles on a ruled floor and counting how many crossed a line. It stands among the first recorded uses of repeated random trials to estimate a quantity. In the 1940s Stanislaw Ulam and John von Neumann gave the method the name Monte Carlo and used it to study neutron behavior at Los Alamos.</p>
+
+<h2 id="python-version">Python Version</h2>
+
+<p>The program asks for the failure chance and the number of days, so it works for any pair of independent backup parts.</p>
+
+<pre><code># What this does. Estimates the chance that a wind turbine goes dark tomorrow.
+# Where it came from. A turbine sends data to GE Predix through two gateways and goes dark only if both fail.
+# The math idea. Run many pretend days and count, then compare with multiplying the two chances.
+# You type in. The chance one gateway fails and how many days to pretend.
+# It prints. The exact chance, the dark days counted, and the estimate.
+
+# Bring in Python's own random number tool.
+import random
+
+# This function does the math.
+def dark_day_odds(fail_chance, trials):
+    # Both gateways must fail, so multiply the two chances.
+    exact = fail_chance * fail_chance
+    # Start the count of dark days at zero.
+    dark_days = 0
+    # Repeat once for each pretend day.
+    for day in range(trials):
+        # Each gateway fails when its random number lands below the fail chance.
+        gateway_1_fails = random.random() &lt; fail_chance
+        gateway_2_fails = random.random() &lt; fail_chance
+        # Both failed, so the turbine went dark. Add one to the count.
+        if gateway_1_fails and gateway_2_fails:
+            dark_days = dark_days + 1
+    # Dark days divided by all days gives the estimate.
+    estimate = dark_days / trials
+    return exact, dark_days, estimate
+
+# Tell the reader what we will figure out.
+print("Let's estimate the chance that the turbine goes dark tomorrow.")
+
+# Ask for the chance that one gateway fails.
+fail_chance = float(input("Chance one gateway fails in a day (e.g. 0.10)? "))
+
+# Ask for how many pretend days to run.
+trials = int(input("How many days to simulate (e.g. 50)? "))
+
+# Do the math.
+exact, dark_days, estimate = dark_day_odds(fail_chance, trials)
+
+# Print the answers with words that fit the scenario.
+print("Exact chance the turbine goes dark", round(exact, 4))
+print("Dark days in the simulation", dark_days, "out of", trials)
+print("Simulated chance the turbine goes dark", round(estimate, 4))</code></pre>
+
+<p>Paste it into Python in Windows Terminal, enter 0.10 and a day count, and it prints the exact chance next to the simulated one.</p>
+
+<h2 id="skill-file">Claude Skills Version</h2>
+
+<p>The same logic, written as instructions Claude can follow without the code.</p>
+
+<pre class="md-code"><code>---
+name: dual-gateway-outage-simulator
+description: Estimates the chance that a system with two backup parts goes dark, e.g. a wind turbine that reports to GE Predix or Siemens MindSphere through two edge gateways, by simulating many days and comparing the result with the exact chance. Trigger this skill whenever the user wants to estimate outage odds for two redundant parts that fail independently, asks how often both a primary and a backup fail together, or wants a simulation of that event, even if they don't use technical language.
+---
+
+<span class="md-heading"># Dual Gateway Outage Simulator</span>
+
+This skill takes the daily chance that one gateway fails and a number of days to simulate. It treats the two gateways as independent, so one failure does not change the chance of the other. It returns three results. The exact chance that both fail on the same day, the count of simulated dark days, and the simulated chance.
+
+---
+
+<span class="md-heading">## Dependencies</span>
+
+- Python standard library random tool, used to draw a random number for each gateway on each day. No outside libraries are needed.
+
+---
+
+<span class="md-heading">## Inputs</span>
+
+- <span class="md-bold">**Failure chance per gateway.**</span> A decimal from 0 to 1, e.g. 0.10. The same value applies to both gateways.
+- <span class="md-bold">**Number of days to simulate.**</span> A whole number above 0, e.g. 50.
+- <span class="md-bold">**Starting number (optional).**</span> A fixed seed for the random tool. Use it when the user wants the same days on each run so results can be checked.
+
+---
+
+<span class="md-heading">## Steps</span>
+
+<span class="md-heading">### Step 1. Check the inputs</span>
+
+Confirm the failure chance sits from 0 to 1 and the number of days is a whole number above 0. If either fails the check, ask the user for a valid value before going on.
+
+<span class="md-heading">### Step 2. Work out the exact chance</span>
+
+Multiply the failure chance by itself. Both gateways must fail for the turbine to go dark, and independent chances multiply. With 0.10 the exact chance is 0.01.
+
+<span class="md-heading">### Step 3. Set up the simulation</span>
+
+Start the dark day count at zero. If the user gave a starting number, set the random tool to it. Otherwise let the random tool pick its own start, so each run gives new days.
+
+<span class="md-heading">### Step 4. Simulate each day</span>
+
+Repeat the following once for each day.
+
+1. Draw a random number from 0 to 1 for gateway 1. If it falls below the failure chance, gateway 1 failed that day.
+2. Draw a second random number for gateway 2 and apply the same test.
+3. If both gateways failed, add one to the dark day count. If only one failed or neither failed, the turbine kept reporting, so the count stays the same.
+
+<span class="md-heading">### Step 5. Work out the simulated chance</span>
+
+Divide the dark day count by the number of days simulated.
+
+<span class="md-heading">### Step 6. Report the results</span>
+
+Return three lines in plain words tied to the scenario.
+
+1. The exact chance the turbine goes dark, rounded to 4 decimals.
+2. The dark days counted, stated as a count out of the total days.
+3. The simulated chance the turbine goes dark, rounded to 4 decimals.
+
+If the simulated chance differs from the exact chance by a wide gap and the day count is small (e.g. 50), note that a rare event needs more days, e.g. 100000, for the estimate to settle near the exact value.
+
+---
+
+<span class="md-heading">## Example Trigger Prompts</span>
+
+- "Two gateways each fail 10 percent of the time. How often does my turbine go dark?"
+- "Simulate 1000 days and tell me how often both servers are down at once."
+- "What are the odds the primary and the backup link fail on the same day?"
+- "Run a quick simulation of our dual gateway setup for MindSphere."
+
+---
+
+<span class="md-heading">## Quality Check Before Delivering</span>
+
+- [ ] The YAML frontmatter appears <span class="md-bold">**once**</span> at the top
+- [ ] There is <span class="md-bold">**no Python code**</span> anywhere in the skill body
+- [ ] Every step reads as a natural language instruction, not a code comment
+- [ ] Conditional logic from the script is expressed in plain English
+- [ ] Inputs and outputs are clearly named and described
+- [ ] The description field would realistically trigger this skill from a non technical user prompt</code></pre>
+
+<p>Upload the file to Claude as a skill, and a request about two backup parts that fail on the same day can trigger it.</p>
+
+                <span id="insight"></span>
+
+                <div itemtype="backstory" class="author">
+                    <h2>Bibliographic Information</h2>
+                    <span>Author: <a class="class2" href="" itemprop="author">C. L. Palacios</a>,</span>
+                    <time itemprop="datePublished">
+                        <span itemtype="datePublished">October 28, 2026</span>
+                        | <span itemtype="wordCount">free</span>
+                    </time> | <span itemtype="isAccessibleForFree">Open Access</span>
+                    | <span itemtype="isBasedOn">Sources: CL Palacios</span> |
+                    <span id="comments" itemtype="keywords">Sources: Original problem solving</span>
+                </div>
+
+                <div id="recommended"></div>
+
+            </article>
+        </div>
+
+        <div id="us-content_strap_tecnology"></div>
+        <script src="/js/us-content_strap_tecnology.js"></script>
+
+    </main>
+
+    <footer class="contenedorFooter" id="us-footer"></footer>
+    <div class="copyRights" id="copyRights"></div>
+    <script src="/js/us-footer.js"></script>
+
+</body>
+<script src="/js/us-shareInFlex.js"></script>
+<script src="/js/before_body_scripts.js"></script>
+</html>
