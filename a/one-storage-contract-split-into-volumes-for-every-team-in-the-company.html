@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="A company rents cloud storage and assigns it to teams in equal volumes. The exponent rules give the number of volumes, with a named property for every step, a Python program and an interactive version.">
+    <meta name="keywords" content="exponents, quotient of powers, power of a power, cloud storage, volumes, Python, proof, business math">
+    <meta name="author" content="C. L. Palacios" />
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1EN9K2MZT9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-1EN9K2MZT9');
+    </script>
+
+    <link rel="stylesheet" href="/css/postStyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;1,200;1,300;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,900;1,900&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>let myCanonical = "https://www.clpalacios.in/a/one-storage-contract-split-into-volumes-for-every-team-in-the-company.html";</script>
+    <link rel="canonical" href="https://www.clpalacios.in/a/one-storage-contract-split-into-volumes-for-every-team-in-the-company.html" />
+
+    <title>One Storage Contract Split Into Volumes for Every Team in the Company</title>
+
+    <div>
+        <link rel="apple-touch-icon" sizes="180x180" href="https://www.clpalacios.in/favicon/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="https://www.clpalacios.in/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="https://www.clpalacios.in/favicon/favicon-16x16.png">
+        <link rel="manifest" href="https://www.clpalacios.in/favicon/site.webmanifest">
+        <link rel="mask-icon" href="https://www.clpalacios.in/favicon/safari-pinned-tab.svg" color="#5bbad5">
+        <link rel="shortcut icon" href="https://www.clpalacios.in/favicon/favicon.ico">
+        <meta name="apple-mobile-web-app-title" content="https://www.clpalacios.in">
+        <meta name="application-name" content="https://www.clpalacios.in">
+        <meta name="msapplication-TileColor" content="#2b5797">
+        <meta name="msapplication-config" content="https://www.clpalacios.in/favicon/browserconfig.xml">
+        <meta name="theme-color" content="#ffffff">
+    </div>
+</head>
+<body>
+    <header id="us-hexis-top-Nav"></header>
+    <script src="/js/us-hexis-top-Nav.js"></script>
+
+    <main class="contenedorMain">
+
+        <div class="titleFlexContainer">
+            <div class="shareInTitleFlex" id="randomQuote">
+                <p><a id="shareTweet" class="class2" target="_blank" href=""> Tweet it! </a></p>
+                <p id="quoteIntoHtml"> </p>
+                <a id="newQuote" class="class2" href=""> New Quote </a>
+                <script src="/js/randomQuote.js"></script>
+            </div>
+            <div class="articleTitleInFlex">
+                <h3>01 Dec 2026 <code id="my_social_media"></code></h3>
+                <h1 itemtype="about" itemtype="headline" class="titulosMainForArticles">
+                    ONE STORAGE CONTRACT SPLIT INTO VOLUMES FOR EVERY TEAM IN THE COMPANY
+                    
+                    
+                </h1>
+            </div>
+        </div>
+
+        <div class="articleFlexContainer">
+
+            <div class="flex_LeftColumnContainerInArticle">
+                <div class="articleInfoInTheFlexContainer" id="us-infoArticle"></div>
+                <div class="webInfoInTheFlexContainer" id="us-fromTheWeb"></div>
+                <script src="/js/us-fromTheWeb.js"></script>
+                <div class="extraInfoInTheFlexContainerIzq" id="contenedorOcultoIzquierda"></div>
+            </div>
+            <script src="/js/us-infoArticle.js"></script>
+
+            <div class="flex_RightColumnContainerInArticle">
+                <div class="newsletterInTheFlexContainer" id="us-newsletter"></div>
+                <div class="extraInfoInTheFlexContainerDerecha" id="contenedorOcultoDerecha"></div>
+            </div>
+            <script src="/js/us-newsletter.js"></script>
+
+            <article itemscope itemtype="http://schema.org/Article"
+                itemprop="articleBody" class="articleInTheFlexContainer">
+
+                <p id="business-problem"><em><span style="color: rgb(248, 156, 8);">In this article ❧ </span>
+                    Cloud providers sell storage in large blocks, and each team in a company needs a share of it. Planners must know how many equal volumes one contract can cover before they promise capacity to anyone. <dfn>This problem shows how the rules for exponents answer that question, how each step can be named and defended, and how Python turns the logic into a reusable tool.</dfn></em></p>
+
+                <div class="publicidadEnArticulo" id="oculto_publicidadEnArticulo"></div>
+                <script src="/js/us-publicidadEnArticulo.js"></script>
+
+                <h2 id="math-answer">The Problem</h2>
+
+                <p>A company rents 2<sup>15</sup> gigabytes of block storage from a public cloud provider. It assigns the storage to teams in volumes of 8<sup>3</sup> gigabytes each.</p>
+                <p>How many volumes can the company assign?</p>
+
+                <details>
+                    <summary><strong>Click to Reveal the Answer</strong></summary>
+
+                    <p><strong>Correct Answer: 64 volumes ✅</strong></p>
+
+                    <h2>Math Solution</h2>
+
+                    <p>Write the volume size as a <strong>power of 2</strong>, then <strong>divide</strong> the total storage by the volume size and <strong>subtract the exponents</strong>.</p>
+
+                    <p class="insight"><em>Both sizes share the base 2, so the number of volumes depends only on the difference between the exponents.</em></p>
+
+                    <div class="bannerTwitero">
+                        <h2>Step-by-Step Breakdown</h2>
+                        <p>The following sequence shows how the final amount is derived:</p>
+                        <ol>
+                            <li><strong>Total storage:</strong> 2<sup>15</sup> gigabytes</li>
+                            <li><strong>Volume size:</strong> 8<sup>3</sup> gigabytes</li>
+                            <li><strong>Rewrite the base:</strong> 8 = 2<sup>3</sup>, so 8<sup>3</sup> = (2<sup>3</sup>)<sup>3</sup> = 2<sup>9</sup></li>
+                            <li><strong>Divide:</strong> 2<sup>15</sup> / 2<sup>9</sup> = 2<sup>15−9</sup> = 2<sup>6</sup></li>
+                            <li><strong>Evaluate:</strong> 2<sup>6</sup> = 64</li>
+                            <li><strong>Check:</strong> 64 × 512 = 32,768 = 2<sup>15</sup></li>
+                            <li><strong>Conclusion:</strong> the company can assign 64 volumes.</li>
+                        </ol>
+                    </div>
+                </details>
+
+                <h2 id="history-version">Historical Background</h2>
+
+                <p>Archimedes, in <a class="class2"  href="https://en.wikipedia.org/wiki/The_Sand_Reckoner" target="_blank">The Sand Reckoner</a>, showed that multiplying powers of the same base adds their exponents, which let him name numbers larger than anyone had counted. In 1637 René Descartes printed the raised small number we now write beside a base, and that notation made exponent rules easy to see on the page. Cloud storage still follows this history, because computer memory is addressed in binary and its sizes come in powers of 2.</p>
+
+                <h2 id="proof-version">Proof With Named Properties</h2>
+
+                <p>Every step below names the property that allows it and shows that property acting on the numbers of this problem.</p>
+
+                <h3>Notation</h3>
+                <ul>
+                    <li><code>N</code> is the number of volumes, the unknown, a positive integer.</li>
+                    <li>2<sup>15</sup> is the total storage in gigabytes.</li>
+                    <li>8<sup>3</sup> is the size of one volume in gigabytes.</li>
+                    <li><code>x, y, c, m, n</code> are any numbers or integers, used to state a property.</li>
+                    <li><code>⇒</code> reads implies.</li>
+                </ul>
+
+                <h3>Setup</h3>
+                <p>N volumes of 8<sup>3</sup> gigabytes fill the 2<sup>15</sup> gigabytes, so N(8<sup>3</sup>) = 2<sup>15</sup>.</p>
+
+                <h3>Step 1. Division property of equality</h3>
+                <p>Property. x = y and c ≠ 0 ⇒ x/c = y/c.<br>
+                Inference. N(8<sup>3</sup>) = 2<sup>15</sup> ⇒ N(8<sup>3</sup>)/8<sup>3</sup> = 2<sup>15</sup>/8<sup>3</sup>. From Setup.</p>
+
+                <h3>Step 2. Cancellation law</h3>
+                <p>Property. For y ≠ 0, (yx)/y = x.<br>
+                Inference. N(8<sup>3</sup>)/8<sup>3</sup> = N, so N = 2<sup>15</sup>/8<sup>3</sup>. From line 1.</p>
+
+                <h3>Step 3. Definition of an exponent</h3>
+                <p>Property. x<sup>n</sup> is x multiplied by itself n times.<br>
+                Inference. 2<sup>3</sup> = (2)(2)(2) = 8, so 8 = 2<sup>3</sup>.</p>
+
+                <h3>Step 4. Substitution</h3>
+                <p>Property. x = y ⇒ x may replace y.<br>
+                Inference. 8<sup>3</sup> = (2<sup>3</sup>)<sup>3</sup>. From line 3.</p>
+
+                <h3>Step 5. Power of a power</h3>
+                <p>Property. (x<sup>m</sup>)<sup>n</sup> = x<sup>mn</sup>.<br>
+                Inference. (2<sup>3</sup>)<sup>3</sup> = 2<sup>3·3</sup> = 2<sup>9</sup>. From line 4.</p>
+
+                <h3>Step 6. Substitution</h3>
+                <p>Property. As in Step 4.<br>
+                Inference. N = 2<sup>15</sup>/2<sup>9</sup>. From lines 2, 4 and 5.</p>
+
+                <h3>Step 7. Quotient of powers</h3>
+                <p>Property. For x ≠ 0, x<sup>m</sup>/x<sup>n</sup> = x<sup>m−n</sup>.<br>
+                Inference. 2<sup>15</sup>/2<sup>9</sup> = 2<sup>15−9</sup> = 2<sup>6</sup>. From line 6.</p>
+
+                <h3>Step 8. Transitivity of equality</h3>
+                <p>Property. x = y and y = z ⇒ x = z.<br>
+                Inference. N = 2<sup>6</sup>. From lines 6 and 7.</p>
+
+                <h3>Step 9. Definition of an exponent</h3>
+                <p>Property. As in Step 3.<br>
+                Inference. 2<sup>6</sup> = (2)(2)(2)(2)(2)(2) = 64, so N = 64. From line 8.</p>
+
+                <h3>Verification</h3>
+                <p>64(8<sup>3</sup>) = 64(512) = 32,768 = 2<sup>15</sup>. Both sides match.</p>
+
+                <h3>Answer</h3>
+                <p>N = 64. The company can assign 64 volumes.</p>
+
+                <h2 id="interactive-version">Interactive Version</h2>
+
+                <p>Change the total exponent, the volume base and the volume power. The grid of volumes redraws and the same named properties apply at each step.</p>
+
+                <style>
+                .qp { --qp-fg:#14202b; --qp-muted:#566878; --qp-line:#d8e0e7; --qp-accent:#1d5fb8; --qp-soft:#e4edf9; --qp-cell:#8fb4e6; --qp-good:#1c7a4f; --qp-warn:#9a5400; --qp-surface:#ffffff;
+                      --qp-math: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+                      color: var(--qp-fg); background: var(--qp-surface); border: 1px solid var(--qp-line); border-radius: 10px; padding: 18px; margin: 16px 0; font-size: 1rem; line-height: 1.5; }
+                .qp * { box-sizing: border-box; }
+                .qp sup { font-size: 0.7em; }
+                .qp-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+                .qp-ctl { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+                .qp-lab { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--qp-muted); font-weight: 600; }
+                .qp output { font-family: var(--qp-math); font-size: 0.95rem; }
+                .qp input[type="range"] { width: 100%; accent-color: var(--qp-accent); }
+                .qp-seg { display: flex; gap: 6px; flex-wrap: wrap; }
+                .qp-seg input { position: absolute; opacity: 0; pointer-events: none; }
+                .qp-seg label { font-family: var(--qp-math); padding: 5px 14px; border: 1px solid var(--qp-line); border-radius: 8px; cursor: pointer; }
+                .qp-seg input:checked + label { background: var(--qp-accent); border-color: var(--qp-accent); color: #fff; }
+                .qp-seg input:focus-visible + label { outline: 2px solid var(--qp-accent); outline-offset: 2px; }
+                .qp button { font: inherit; font-size: 0.9rem; padding: 5px 14px; border-radius: 8px; border: 1px solid var(--qp-line); background: var(--qp-surface); color: var(--qp-fg); cursor: pointer; }
+                .qp button:disabled { opacity: 0.45; cursor: default; }
+                .qp button:focus-visible, .qp input:focus-visible { outline: 2px solid var(--qp-accent); outline-offset: 2px; }
+                .qp-result { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+                .qp-big { font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 700; line-height: 1.1; }
+                .qp-eq { font-family: var(--qp-math); color: var(--qp-muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+                .qp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+                .qp-fact { background: var(--qp-soft); border-radius: 8px; padding: 8px 12px; min-width: 0; }
+                .qp-fact span { display: block; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--qp-muted); }
+                .qp-fact b { font-family: var(--qp-math); font-weight: 500; font-size: 0.9rem; overflow-wrap: anywhere; }
+                .qp-grid { display: grid; gap: 3px; margin-top: 12px; }
+                .qp-grid i { aspect-ratio: 1 / 1; background: var(--qp-cell); border-radius: 2px; min-width: 0; }
+                .qp-cap { color: var(--qp-muted); font-size: 0.9rem; margin-top: 8px; }
+                .qp-cap.warn { color: var(--qp-warn); font-weight: 600; }
+                .qp-stephead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--qp-line); }
+                .qp-stepctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+                .qp-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--qp-muted); }
+                .qp-notation { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 20px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 0.9rem; }
+                .qp-notation code { font-family: var(--qp-math); color: var(--qp-accent); }
+                .qp-steps { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+                .qp-step { border: 1px solid var(--qp-line); border-radius: 8px; padding: 10px 14px; min-width: 0; }
+                .qp-step.current { border-color: var(--qp-accent); background: var(--qp-soft); }
+                .qp-step strong { display: block; margin-bottom: 4px; }
+                .qp-step small { font-family: var(--qp-math); font-weight: 400; color: var(--qp-muted); margin-right: 8px; }
+                .qp-row { display: grid; grid-template-columns: 5.5rem 1fr; gap: 2px 12px; margin: 0; font-size: 0.92rem; align-items: baseline; }
+                .qp-row dt { color: var(--qp-muted); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+                .qp-row dd { margin: 0; font-family: var(--qp-math); font-size: 0.88rem; overflow-wrap: anywhere; min-width: 0; }
+                .qp-from { color: var(--qp-muted); font-family: inherit; }
+                .qp-verify { font-family: var(--qp-math); font-size: 0.92rem; overflow-wrap: anywhere; margin: 6px 0 0; }
+                .qp-ok { color: var(--qp-good); font-weight: 700; }
+                @media (max-width: 520px) { .qp-row { grid-template-columns: 1fr; } }
+                </style>
+
+                <div class="qp" id="qp-root">
+                    <div class="qp-controls">
+                        <div class="qp-ctl">
+                            <label class="qp-lab" for="qp-a">Total area exponent</label>
+                            <input id="qp-a" type="range" min="1" max="24" step="1" value="15">
+                            <output id="qp-a-out" for="qp-a"></output>
+                        </div>
+                        <div class="qp-ctl">
+                            <span class="qp-lab" id="qp-b-lab">Volume base</span>
+                            <div class="qp-seg" role="radiogroup" aria-labelledby="qp-b-lab">
+                                <input type="radio" name="qp-b" id="qp-b2" value="1"><label for="qp-b2">2</label>
+                                <input type="radio" name="qp-b" id="qp-b4" value="2"><label for="qp-b4">4</label>
+                                <input type="radio" name="qp-b" id="qp-b8" value="3" checked><label for="qp-b8">8</label>
+                                <input type="radio" name="qp-b" id="qp-b16" value="4"><label for="qp-b16">16</label>
+                            </div>
+                        </div>
+                        <div class="qp-ctl">
+                            <label class="qp-lab" for="qp-m">Volume power</label>
+                            <input id="qp-m" type="range" min="1" max="6" step="1" value="3">
+                            <output id="qp-m-out" for="qp-m"></output>
+                        </div>
+                    </div>
+                    <div style="margin-top:12px"><button id="qp-reset" type="button">Reset to the problem</button></div>
+
+                    <div class="qp-result" aria-live="polite">
+                        <span class="qp-big" id="qp-big"></span>
+                        <span class="qp-eq" id="qp-eq"></span>
+                    </div>
+                    <div class="qp-facts">
+                        <div class="qp-fact"><span>Total storage</span><b id="qp-f-total"></b></div>
+                        <div class="qp-fact"><span>One volume</span><b id="qp-f-piece"></b></div>
+                    </div>
+                    <div id="qp-grid" class="qp-grid" role="img" aria-label="Storage divided into equal volumes"></div>
+                    <p class="qp-cap" id="qp-gridcap"></p>
+
+                    <div class="qp-stephead">
+                        <strong>Solution</strong>
+                        <div class="qp-stepctl">
+                            <label class="qp-toggle"><input type="checkbox" id="qp-walk"> Show one step at a time</label>
+                            <button id="qp-prev" type="button" hidden>Previous</button>
+                            <button id="qp-next" type="button" hidden>Next step</button>
+                        </div>
+                    </div>
+                    <ul class="qp-notation" id="qp-notation"></ul>
+                    <ol class="qp-steps" id="qp-steps"></ol>
+                    <p class="qp-verify" id="qp-verify"></p>
+                </div>
+
+                <script>
+                (function () {
+                  var DEFAULT = { a: 15, k: 3, m: 3 };
+                  var st = { a: 15, k: 3, m: 3, walk: false, shown: 9 };
+                  var $ = function (id) { return document.getElementById(id); };
+                  var sup = function (b, e) { return b + '<sup>' + e + '</sup>'; };
+                  var fmt = function (n) { return n.toLocaleString('en-US'); };
+                  var prod = function (n, t) { var s = ''; for (var i = 0; i < n; i++) s += '(' + t + ')'; return s; };
+
+                  function build() {
+                    var a = st.a, k = st.k, m = st.m;
+                    var b = Math.pow(2, k), km = k * m, e = a - km;
+                    var total = Math.pow(2, a), P = Math.pow(b, m);
+                    var bm = sup(b, m), tk = sup(2, a);
+                    var steps = [];
+                    steps.push({ name: 'Division property of equality', prop: 'x = y and c ≠ 0 ⇒ x/c = y/c',
+                      inf: 'N(' + bm + ') = ' + tk + ' ⇒ N(' + bm + ')/' + bm + ' = ' + tk + '/' + bm, from: 'From Setup.' });
+                    steps.push({ name: 'Cancellation law', prop: 'For y ≠ 0, (yx)/y = x',
+                      inf: 'N(' + bm + ')/' + bm + ' = N, so N = ' + tk + '/' + bm, from: 'From line 1.' });
+                    steps.push({ name: 'Definition of an exponent', prop: 'x<sup>n</sup> is x multiplied by itself n times',
+                      inf: (k === 1 ? sup(2, 1) + ' = 2, so 2 = ' + sup(2, 1)
+                        : sup(2, k) + ' = ' + prod(k, 2) + ' = ' + b + ', so ' + b + ' = ' + sup(2, k)), from: '' });
+                    steps.push({ name: 'Substitution', prop: 'x = y ⇒ x may replace y',
+                      inf: bm + ' = (' + sup(2, k) + ')<sup>' + m + '</sup>', from: 'From line 3.' });
+                    steps.push({ name: 'Power of a power', prop: '(x<sup>m</sup>)<sup>n</sup> = x<sup>mn</sup>',
+                      inf: '(' + sup(2, k) + ')<sup>' + m + '</sup> = 2<sup>' + k + '·' + m + '</sup> = ' + sup(2, km), from: 'From line 4.' });
+                    steps.push({ name: 'Substitution', prop: 'As in Step 4',
+                      inf: 'N = ' + tk + '/' + sup(2, km), from: 'From lines 2, 4 and 5.' });
+                    steps.push({ name: 'Quotient of powers', prop: 'For x ≠ 0, x<sup>m</sup>/x<sup>n</sup> = x<sup>m−n</sup>',
+                      inf: tk + '/' + sup(2, km) + ' = 2<sup>' + a + '−' + km + '</sup> = ' + sup(2, e), from: 'From line 6.' });
+                    steps.push({ name: 'Transitivity of equality', prop: 'x = y and y = z ⇒ x = z',
+                      inf: 'N = ' + sup(2, e), from: 'From lines 6 and 7.' });
+                    var last;
+                    if (e > 0) {
+                      var ex = e <= 8 ? prod(e, 2) + ' = ' : '';
+                      last = { name: 'Definition of an exponent', prop: 'As in Step 3',
+                        inf: sup(2, e) + ' = ' + ex + fmt(Math.pow(2, e)) + ', so N = ' + fmt(Math.pow(2, e)), from: 'From line 8.' };
+                    } else if (e === 0) {
+                      last = { name: 'Zero exponent', prop: 'For x ≠ 0, x<sup>0</sup> = 1',
+                        inf: sup(2, 0) + ' = 1, so N = 1', from: 'From line 8.' };
+                    } else {
+                      var d = -e;
+                      last = { name: 'Negative exponent', prop: 'For x ≠ 0, x<sup>−n</sup> = 1/x<sup>n</sup>',
+                        inf: sup(2, e) + ' = 1/' + sup(2, d) + ' = 1/' + fmt(Math.pow(2, d)) + ', so N = 1/' + fmt(Math.pow(2, d)), from: 'From line 8.' };
+                    }
+                    steps.push(last);
+                    return { steps: steps, a: a, k: k, m: m, b: b, km: km, e: e, total: total, P: P };
+                  }
+
+                  function render() {
+                    var s = build();
+                    var a = s.a, b = s.b, m = s.m, e = s.e;
+                    $('qp-a-out').innerHTML = 'Total storage = ' + sup(2, a) + ' gigabytes';
+                    $('qp-m-out').innerHTML = 'Volume size = ' + sup(b, m) + ' gigabytes';
+                    var N = e >= 0 ? Math.pow(2, e) : null;
+                    $('qp-big').textContent = e >= 0 ? fmt(N) + (N === 1 ? ' volume' : ' volumes') : 'Less than 1 volume';
+                    $('qp-eq').innerHTML = 'N = ' + sup(2, a) + ' / ' + sup(b, m) + ' = ' + sup(2, e) + (e >= 0 ? ' = ' + fmt(N) : ' = 1/' + fmt(Math.pow(2, -e)));
+                    $('qp-f-total').innerHTML = sup(2, a) + ' = ' + fmt(s.total) + ' gigabytes';
+                    $('qp-f-piece').innerHTML = sup(b, m) + ' = ' + fmt(s.P) + ' gigabytes';
+
+                    var g = $('qp-grid'); g.innerHTML = '';
+                    if (e >= 0) {
+                      var cells = Math.min(N, 256);
+                      var cols = Math.pow(2, Math.ceil(Math.log2(cells) / 2));
+                      g.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
+                      g.style.maxWidth = (cols * 34) + 'px';
+                      for (var i = 0; i < cells; i++) g.appendChild(document.createElement('i'));
+                      $('qp-gridcap').textContent = N <= 256 ? 'Each square is one volume.' : 'Each square stands for ' + fmt(N / cells) + ' volumes.';
+                      $('qp-gridcap').className = 'qp-cap';
+                    } else {
+                      g.style.gridTemplateColumns = '';
+                      $('qp-gridcap').textContent = 'One volume is larger than the whole storage, so no whole volume can be assigned. Raise the total exponent or lower the volume size.';
+                      $('qp-gridcap').className = 'qp-cap warn';
+                    }
+
+                    $('qp-notation').innerHTML =
+                      '<li><code>N</code> is the number of volumes, the unknown.</li>' +
+                      '<li><code>' + sup(2, a) + '</code> is the total storage in gigabytes.</li>' +
+                      '<li><code>' + sup(b, m) + '</code> is the size of one volume in gigabytes.</li>' +
+                      '<li><code>x, y, c, m, n</code> are any numbers or integers, used to state a property.</li>' +
+                      '<li><code>⇒</code> reads implies.</li>';
+
+                    var ol = $('qp-steps'); ol.innerHTML = '';
+                    var cur = st.walk ? st.shown : s.steps.length;
+                    s.steps.forEach(function (stp, i) {
+                      if (i >= cur) return;
+                      var li = document.createElement('li');
+                      li.className = 'qp-step' + (st.walk && i === cur - 1 ? ' current' : '');
+                      li.innerHTML =
+                        '<strong><small>Step ' + (i + 1) + '</small>' + stp.name + '</strong>' +
+                        '<dl class="qp-row"><dt>Property</dt><dd>' + stp.prop + '</dd>' +
+                        '<dt>Inference</dt><dd>' + stp.inf + (stp.from ? ' <span class="qp-from">' + stp.from + '</span>' : '') + '</dd></dl>';
+                      ol.appendChild(li);
+                    });
+
+                    var v = $('qp-verify');
+                    if (e >= 0) {
+                      v.innerHTML = 'Verification. ' + fmt(N) + '(' + fmt(s.P) + ') = ' + fmt(s.total) + ' = ' + sup(2, a) + '. <span class="qp-ok">Both sides match.</span>';
+                    } else {
+                      v.innerHTML = 'Verification. (1/' + fmt(Math.pow(2, -e)) + ')(' + fmt(s.P) + ') = ' + fmt(s.P) + '/' + fmt(Math.pow(2, -e)) + ' = ' + fmt(s.total) + ' = ' + sup(2, a) + '. <span class="qp-ok">Both sides match.</span>';
+                    }
+
+                    $('qp-prev').hidden = !st.walk;
+                    $('qp-next').hidden = !st.walk;
+                    $('qp-prev').disabled = st.shown <= 1;
+                    $('qp-next').disabled = st.shown >= s.steps.length;
+                  }
+
+                  $('qp-a').addEventListener('input', function (ev) { st.a = +ev.target.value; render(); });
+                  $('qp-m').addEventListener('input', function (ev) { st.m = +ev.target.value; render(); });
+                  Array.prototype.forEach.call(document.querySelectorAll('input[name="qp-b"]'), function (r) {
+                    r.addEventListener('change', function () { st.k = +r.value; render(); });
+                  });
+                  $('qp-walk').addEventListener('change', function (ev) { st.walk = ev.target.checked; st.shown = 1; render(); });
+                  $('qp-prev').addEventListener('click', function () { if (st.shown > 1) { st.shown--; render(); } });
+                  $('qp-next').addEventListener('click', function () { if (st.shown < 9) { st.shown++; render(); } });
+                  $('qp-reset').addEventListener('click', function () {
+                    st.a = DEFAULT.a; st.k = DEFAULT.k; st.m = DEFAULT.m;
+                    $('qp-a').value = st.a; $('qp-m').value = st.m; $('qp-b8').checked = true;
+                    render();
+                  });
+                  render();
+                })();
+                </script>
+
+                <h2 id="python-version">Python Version</h2>
+
+                <p>The script asks for the base and power of the total storage and of one volume, then returns the number of whole volumes, so it works for any valid numbers.</p>
+
+<pre><code># What this does: works out how many storage volumes fit in the rented storage.
+# Where it came from: a company rented cloud storage and split it into equal volumes for teams.
+# The math idea: powers, then division.
+# You type in: the base and power for the total storage, and the base and power for one volume.
+# It prints: how many whole volumes the company can hand out.
+
+# This function does the math.
+def count_volumes(storage_base, storage_power, volume_base, volume_power):
+    # Work out the total storage in gigabytes.
+    total_storage = storage_base ** storage_power
+    # Work out the size of one volume in gigabytes.
+    volume_size = volume_base ** volume_power
+    # Divide, then drop any leftover so only whole volumes count.
+    return total_storage // volume_size
+
+# Tell the reader what we will figure out.
+print("Let's find how many storage volumes the company can assign.")
+
+# Ask for the base number of the total storage.
+storage_base = int(input("Total storage base number (example 2): "))
+
+# Ask for the power of the total storage.
+storage_power = int(input("Total storage power (example 15): "))
+
+# Ask for the base number of one volume.
+volume_base = int(input("Volume base number (example 8): "))
+
+# Ask for the power of one volume.
+volume_power = int(input("Volume power (example 3): "))
+
+# Do the math.
+volumes = count_volumes(storage_base, storage_power, volume_base, volume_power)
+
+# Print the answer with words that fit the scenario.
+print("Volumes the company can assign:", volumes)</code></pre>
+
+                <p>Run it in Windows Terminal, enter 2, 15, 8 and 3, and it prints 64.</p>
+
+                <h2 id="further-reading">Go Deeper</h2>
+
+                <ul>
+                    <li><a class="class2" href="https://www.khanacademy.org/math/pre-algebra/pre-algebra-exponents-radicals" target="_blank" rel="noopener">Khan Academy — Exponents and Radicals</a></li>
+                    <li><a class="class2" href="https://mathworld.wolfram.com/ExponentLaws.html" target="_blank" rel="noopener">Wolfram MathWorld — Exponent Laws</a></li>
+                    <li><a class="class2" href="https://math.stackexchange.com/questions/tagged/exponentiation" target="_blank" rel="noopener">Mathematics Stack Exchange — Exponentiation</a></li>
+                </ul>
+
+                <span id="insight"></span>
+
+                <div itemtype="backstory" class="author">
+                    <h2>Bibliographic Information</h2>
+                    <span>Author: <a class="class2" href="" itemprop="author">C. L. Palacios</a>,</span>
+                    <time itemprop="datePublished">
+                        <span itemtype="datePublished">December 1, 2026</span>
+                        | <span itemtype="wordCount">free</span>
+                    </time> | <span itemtype="isAccessibleForFree">Open Access</span>
+                    | <span itemtype="isBasedOn">Sources: CL Palacios</span> |
+                    <span id="comments" itemtype="keywords">Sources: Original problem solving</span>
+                </div>
+
+                <div id="recommended"></div>
+
+            </article>
+        </div>
+
+        <div id="us-content_strap_tecnology"></div>
+        <script src="/js/us-content_strap_tecnology.js"></script>
+
+    </main>
+
+    <footer class="contenedorFooter" id="us-footer"></footer>
+    <div class="copyRights" id="copyRights"></div>
+    <script src="/js/us-footer.js"></script>
+
+</body>
+<script src="/js/us-shareInFlex.js"></script>
+<script src="/js/before_body_scripts.js"></script>
+</html>

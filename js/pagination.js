@@ -7,6 +7,31 @@
 
     const articlesDataBase = [
         {
+            articleTitle: "Linear Equations, GPU Hours, And Token Budget",
+            articleDescription: "Linear Equations. AI teams pay for two scarce inputs, GPU time to train models and tokens to run them",
+            articleHref: "/a/linear-equations-gpu-hours-and-token-budget.html"
+        },
+        {
+            articleTitle: "One Storage Contract Split Into Volumes For Every Team In The Company",
+            articleDescription: "Exponents. Cloud providers sell storage in large blocks, and each team in a company needs a share of it. Planners must know how many equal volumes one contract can cover before they promise capacity to anyone",
+            articleHref: "/a/one-storage-contract-split-into-volumes-for-every-team-in-the-company.html"
+        },
+        {
+            articleTitle: "When Fifteen Accounts Decide Whether The Recommendation Engine Stays Funded",
+            articleDescription: "MAD. A product investment is defended with an average and attacked with a counterexample. The average alone settles nothing, because two groups can differ on their centers and still overlap so much that the difference carries no weight.This problem shows how the spread of each group, measured as a typical distance from its own mean, turns a gap in revenue into a verdict a finance team can act on",
+            articleHref: "/a/when-fifteen-accounts-decide-whether-the-recommendation-engine-stays-funded.html"
+        },
+        {
+            articleTitle: "The Summary Pipeline Holds The Token Bill, Not The Support Assistant",
+            articleDescription: "Exponents. A cloud team runs a summary pipeline that holds the token bill, not the support assistant. This problem shows how a single division turns a raw count into a share of the sample, and how that share supports a decision about the training data",
+            articleHref: "/a/the-summary-pipeline-holds-the-token-bill-not-the-support-assistant.html"
+        },
+        {
+            articleTitle: "Nine Billion Units Of Work, Three Cloud And AI Teams, One Fleet Estimate",
+            articleDescription: "Exponents. Capacity planning for a fleet of AI training servers rests on two fixed quantities, the throughput of the pipeline and the length of the window the schedule allows",
+            articleHref: "/a/nine-billion-units-of-work-three-cloud-and-ai-teams-one-fleet-estimate.html"
+        },
+        {
             articleTitle: "How A Bank Keeps Fraud Model Training Under 50 GB Of Traffic",
             articleDescription: "Exponents. A bank's fraud model is trained on a large dataset, but the training traffic is kept under 50 GB. This problem shows how a single division turns a raw count into a share of the sample, and how that share supports a decision about the training data",
             articleHref: "/a/how-a-bank-keeps-fraud-model-training-under-50-gb-of-traffic.html"

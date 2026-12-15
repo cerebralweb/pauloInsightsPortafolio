@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Two AI operations problems, GPU hours for three workloads and a token budget for three agents, solved with one linear equation, named property proofs, interactive bar models, and Python.">
+    <meta name="keywords" content="GPU capacity, GPU hours, epochs, GenAI token budget, AI agents, system prompt, linear equations, multi agent systems, LLM cost, Python, business math">
+    <meta name="author" content="C. L. Palacios" />
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1EN9K2MZT9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-1EN9K2MZT9');
+    </script>
+
+    <link rel="stylesheet" href="/css/postStyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;1,200;1,300;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,900;1,900&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>let myCanonical = "https://www.clpalacios.in/a/linear-equations-gpu-hours-and-token-budget.html";</script>
+    <link rel="canonical" href="https://www.clpalacios.in/a/linear-equations-gpu-hours-and-token-budget.html" />
+
+    <title>Linear Equations, GPU Hours, and Token Budget</title>
+
+    <div>
+        <link rel="apple-touch-icon" sizes="180x180" href="https://www.clpalacios.in/favicon/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="https://www.clpalacios.in/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="https://www.clpalacios.in/favicon/favicon-16x16.png">
+        <link rel="manifest" href="https://www.clpalacios.in/favicon/site.webmanifest">
+        <link rel="mask-icon" href="https://www.clpalacios.in/favicon/safari-pinned-tab.svg" color="#5bbad5">
+        <link rel="shortcut icon" href="https://www.clpalacios.in/favicon/favicon.ico">
+        <meta name="apple-mobile-web-app-title" content="https://www.clpalacios.in">
+        <meta name="application-name" content="https://www.clpalacios.in">
+        <meta name="msapplication-TileColor" content="#2b5797">
+        <meta name="msapplication-config" content="https://www.clpalacios.in/favicon/browserconfig.xml">
+        <meta name="theme-color" content="#ffffff">
+    </div>
+</head>
+<body>
+    <header id="us-hexis-top-Nav"></header>
+    <script src="/js/us-hexis-top-Nav.js"></script>
+
+    <main class="contenedorMain">
+
+        <div class="titleFlexContainer">
+            <div class="shareInTitleFlex" id="randomQuote">
+                <p><a id="shareTweet" class="class2" target="_blank" href=""> Tweet it! </a></p>
+                <p id="quoteIntoHtml"> </p>
+                <a id="newQuote" class="class2" href=""> New Quote </a>
+                <script src="/js/randomQuote.js"></script>
+            </div>
+            <div class="articleTitleInFlex">
+                <h3>December 15, 2026 <code id="my_social_media"></code></h3>
+                <h1 itemtype="about" itemtype="headline" class="titulosMainForArticles">
+                    LINEAR EQUATIONS, GPU HOURS, AND TOKEN BUDGET
+                </h1>
+            </div>
+        </div>
+
+        <div class="articleFlexContainer">
+
+            <div class="flex_LeftColumnContainerInArticle">
+                <div class="articleInfoInTheFlexContainer" id="us-infoArticle"></div>
+                <div class="webInfoInTheFlexContainer" id="us-fromTheWeb"></div>
+                <script src="/js/us-fromTheWeb.js"></script>
+                <div class="extraInfoInTheFlexContainerIzq" id="contenedorOcultoIzquierda"></div>
+            </div>
+            <script src="/js/us-infoArticle.js"></script>
+
+            <div class="flex_RightColumnContainerInArticle">
+                <div class="newsletterInTheFlexContainer" id="us-newsletter"></div>
+                <div class="extraInfoInTheFlexContainerDerecha" id="contenedorOcultoDerecha"></div>
+            </div>
+            <script src="/js/us-newsletter.js"></script>
+
+            <article itemscope itemtype="http://schema.org/Article"
+                itemprop="articleBody" class="articleInTheFlexContainer">
+
+                <p id="business-problem"><em><span style="color: rgb(248, 156, 8);">In this article ❧ </span>
+                    AI teams pay for two scarce inputs, GPU time to train models and tokens to run them. In both cases one workload often sets the size of the others, so a single unknown drives the whole budget. <dfn>These two problems show how one linear equation turns a fixed pool of compute into a plan, and how Python turns that plan into a reusable tool.</dfn></em></p>
+
+                <div class="publicidadEnArticulo" id="oculto_publicidadEnArticulo"></div>
+                <script src="/js/us-publicidadEnArticulo.js"></script>
+
+                <style>
+                    .eqc{--ink:#10223a;--sky:#4fb3e8;--org:#ff7a1a;--card:#f3f8fc;--mute:#5a6b80;--bg:#ffffff;color:var(--ink);background:var(--bg);border:1px solid #d9e6f2;border-radius:12px;padding:20px;margin:16px 0 28px;font-size:16px;line-height:1.5}
+                    .eqc *{box-sizing:border-box;min-width:0}
+                    .eqc button{font:600 15px inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+                    .eqc button:disabled{opacity:.35;cursor:default}
+                    .eqc button:focus-visible,.eqc input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+                    .eqc .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:12px}
+                    .eqc input[type=range]{width:min(320px,100%);accent-color:var(--org);height:44px}
+                    .eqc .xv{font-size:26px;font-weight:700}
+                    .eqc .row{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0}
+                    .eqc .lab{font-size:14px;font-weight:600}
+                    .eqc .lab small{display:block;font-weight:400;color:var(--mute)}
+                    .eqc .bar{display:flex;height:36px;border-radius:6px;overflow:hidden;background:var(--card)}
+                    .eqc .tot{position:relative;overflow:visible;margin-top:18px}
+                    .eqc .seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#10223a;border-right:2px solid var(--bg);transition:width .25s;white-space:nowrap;overflow:hidden}
+                    .eqc .s7{background:var(--sky)}.eqc .s4{background:var(--org)}
+                    .eqc .hrs{font-size:18px;font-weight:700;text-align:end}
+                    .eqc .pool{position:absolute;top:-6px;bottom:-6px;border-left:3px dashed var(--ink)}
+                    .eqc .pool span{position:absolute;top:-20px;left:-36px;font-size:12px;font-weight:600;white-space:nowrap}
+                    .eqc .verdict{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--card);font-weight:600}
+                    .eqc .verdict.ok{background:var(--org)}
+                    .eqc .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+                    .eqc .key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+                    .eqc .steps{margin-top:22px;padding-top:18px;border-top:1px solid #d9e6f2}
+                    .eqc .eq{font-size:20px;padding:16px;background:var(--card);border-radius:10px;min-height:100px;display:flex;align-items:center;justify-content:center;overflow-x:auto}
+                    .eqc .pn{font-weight:700;font-size:18px;margin:12px 0 2px}
+                    .eqc .pg{color:var(--mute)}
+                    .latex-eq{overflow-x:auto;margin:12px 0}
+                    .eqc .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+                    @media(max-width:600px){.eqc .row{grid-template-columns:minmax(0,1fr) 4em}.eqc .row .lab{grid-column:1/-1}}
+                    @media (prefers-reduced-motion:reduce){.eqc *{transition:none!important}}
+                </style>
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+
+                <h2 id="math-answer">The Problems</h2>
+
+                <h3>Problem 1. GPU hours for three AI workloads</h3>
+
+                <p>An ML platform team has 180 GPU hours this week for three workloads. The fine tuning job runs a set number of epochs at 7 GPU hours per epoch, plus 4 GPU hours for setup. The evaluation job receives 4 GPU hours less than the fine tuning job. The inference load test receives twice the GPU hours of the fine tuning job.</p>
+                <p>How many GPU hours does each workload receive?</p>
+                <ul>
+                    <li>a) Fine tuning 42, evaluation 46, load test 92</li>
+                    <li>b) Fine tuning 46, evaluation 42, load test 84</li>
+                    <li>c) Fine tuning 46, evaluation 42, load test 92</li>
+                    <li>d) Fine tuning 50, evaluation 46, load test 100</li>
+                </ul>
+
+                <details>
+                    <summary><strong>Click to Reveal the Answer</strong></summary>
+
+                    <p><strong>Correct Answer: c) Fine tuning 46, evaluation 42, load test 92 GPU hours ✅</strong></p>
+
+                    <h2>Math Solution</h2>
+
+                    <p>Write each workload in terms of the epoch count x, <strong>add the three expressions</strong> and set the sum equal to 180, then <strong>combine like terms</strong>, <strong>subtract the fixed hours</strong> from both sides, and <strong>divide by the hours per epoch</strong>. Six epochs fit, and substitution gives each workload's share.</p>
+
+                    <p class="insight"><em>Each epoch costs 28 GPU hours across the three workloads, so the pool minus the 12 fixed hours sets the epoch count.</em></p>
+
+                    <div class="bannerTwitero">
+                        <h2>Step-by-Step Breakdown</h2>
+                        <p>The following sequence shows how the final amount is derived:</p>
+                        <ol>
+                            <li><strong>Fine tuning:</strong> 7x + 4 GPU hours</li>
+                            <li><strong>Evaluation:</strong> (7x + 4) − 4 = 7x</li>
+                            <li><strong>Load test:</strong> 2(7x + 4) = 14x + 8</li>
+                            <li><strong>Capacity equation:</strong> (7x + 4) + 7x + (14x + 8) = 180</li>
+                            <li><strong>Combine like terms:</strong> 28x + 12 = 180</li>
+                            <li><strong>Remove fixed hours:</strong> 28x = 168</li>
+                            <li><strong>Epochs:</strong> x = 168 ÷ 28 = 6</li>
+                            <li><strong>Allocations:</strong> 7(6) + 4 = 46, 7(6) = 42, 14(6) + 8 = 92</li>
+                            <li><strong>Check:</strong> 46 + 42 + 92 = 180</li>
+                        </ol>
+                    </div>
+
+                    <h2>LaTeX Version</h2>
+                    <div class="latex-eq" data-tex="\begin{aligned}
+E &amp;= (7x + 4) - 4 = 7x &amp;&amp; \text{associativity, additive inverse, identity} \\
+L &amp;= 2(7x + 4) = 14x + 8 &amp;&amp; \text{distributivity} \\
+(7x + 4) + 7x + (14x + 8) &amp;= 180 &amp;&amp; \text{substitution} \\
+(7x + 7x + 14x) + (4 + 8) &amp;= 180 &amp;&amp; \text{commutativity, associativity} \\
+28x + 12 &amp;= 180 &amp;&amp; \text{distributivity} \\
+28x + 12 - 12 &amp;= 180 - 12 &amp;&amp; \text{subtraction property of equality} \\
+28x &amp;= 168 &amp;&amp; \text{additive inverse, identity} \\
+\tfrac{1}{28}(28x) &amp;= \tfrac{1}{28}(168) &amp;&amp; \text{multiplication property of equality} \\
+x &amp;= \tfrac{(28)(6)}{28} = 6 &amp;&amp; \text{inverse, identity, cancellation, transitivity} \\
+F &amp;= 7(6) + 4 = 46 &amp;&amp; \text{substitution} \\
+E &amp;= 7(6) = 42 &amp;&amp; \text{substitution} \\
+L &amp;= 14(6) + 8 = 92 &amp;&amp; \text{substitution} \\
+46 + 42 + 92 &amp;= 180 &amp;&amp; \text{verification}
+\end{aligned}"></div>
+<pre><code>\begin{aligned}
+E &amp;= (7x + 4) - 4 = 7x &amp;&amp; \text{associativity, additive inverse, identity} \\
+L &amp;= 2(7x + 4) = 14x + 8 &amp;&amp; \text{distributivity} \\
+(7x + 4) + 7x + (14x + 8) &amp;= 180 &amp;&amp; \text{substitution} \\
+(7x + 7x + 14x) + (4 + 8) &amp;= 180 &amp;&amp; \text{commutativity, associativity} \\
+28x + 12 &amp;= 180 &amp;&amp; \text{distributivity} \\
+28x + 12 - 12 &amp;= 180 - 12 &amp;&amp; \text{subtraction property of equality} \\
+28x &amp;= 168 &amp;&amp; \text{additive inverse, identity} \\
+\tfrac{1}{28}(28x) &amp;= \tfrac{1}{28}(168) &amp;&amp; \text{multiplication property of equality} \\
+x &amp;= \tfrac{(28)(6)}{28} = 6 &amp;&amp; \text{inverse, identity, cancellation, transitivity} \\
+F &amp;= 7(6) + 4 = 46 &amp;&amp; \text{substitution} \\
+E &amp;= 7(6) = 42 &amp;&amp; \text{substitution} \\
+L &amp;= 14(6) + 8 = 92 &amp;&amp; \text{substitution} \\
+46 + 42 + 92 &amp;= 180 &amp;&amp; \text{verification}
+\end{aligned}</code></pre>
+                </details>
+
+
+                <p><strong>See it work.</strong> Move the slider until the bars fill the pool, then step through the equation.</p>
+                <div class="eqc" id="eqc-gpu"></div>
+
+
+                <h3>Problem 2. A token budget for three AI agents</h3>
+
+                <p>A customer support team runs three AI agents on a pilot budget of 180 thousand tokens per day. The research agent handles a set number of tickets at 7 thousand tokens per ticket, plus 4 thousand tokens for its system prompt. The drafting agent uses 4 thousand tokens less than the research agent. The review agent runs two passes, each the size of the research agent's usage.</p>
+                <p>How many tokens does each agent receive?</p>
+                <ul>
+                    <li>a) Research 46K, drafting 42K, review 92K</li>
+                    <li>b) Research 42K, drafting 46K, review 92K</li>
+                    <li>c) Research 46K, drafting 42K, review 84K</li>
+                    <li>d) Research 50K, drafting 46K, review 100K</li>
+                </ul>
+
+                <details>
+                    <summary><strong>Click to Reveal the Answer</strong></summary>
+
+                    <p><strong>Correct Answer: a) Research 46K, drafting 42K, review 92K ✅</strong></p>
+
+                    <h2>Math Solution</h2>
+
+                    <p>Write each agent in terms of the ticket count x, <strong>add the three expressions</strong> and set the sum equal to 180, then <strong>combine like terms</strong>, <strong>subtract the fixed tokens</strong> from both sides, and <strong>divide by the tokens per ticket</strong>. Six tickets fit, and substitution gives each agent's share.</p>
+
+                    <p class="insight"><em>Each ticket costs 28 thousand tokens across the pipeline, so the budget minus the 12 thousand fixed tokens sets the ticket count.</em></p>
+
+                    <div class="bannerTwitero">
+                        <h2>Step-by-Step Breakdown</h2>
+                        <p>The following sequence shows how the final amount is derived:</p>
+                        <ol>
+                            <li><strong>Research agent:</strong> 7x + 4 thousand tokens</li>
+                            <li><strong>Drafting agent:</strong> (7x + 4) − 4 = 7x</li>
+                            <li><strong>Review agent:</strong> 2(7x + 4) = 14x + 8</li>
+                            <li><strong>Budget equation:</strong> (7x + 4) + 7x + (14x + 8) = 180</li>
+                            <li><strong>Combine like terms:</strong> 28x + 12 = 180</li>
+                            <li><strong>Remove fixed tokens:</strong> 28x = 168</li>
+                            <li><strong>Tickets:</strong> x = 168 ÷ 28 = 6</li>
+                            <li><strong>Allocations:</strong> 7(6) + 4 = 46K, 7(6) = 42K, 14(6) + 8 = 92K</li>
+                            <li><strong>Check:</strong> 46 + 42 + 92 = 180</li>
+                        </ol>
+                    </div>
+
+                    <h2>LaTeX Version</h2>
+                    <div class="latex-eq" data-tex="\begin{aligned}
+D &amp;= (7x + 4) - 4 = 7x &amp;&amp; \text{associativity, additive inverse, identity} \\
+V &amp;= 2(7x + 4) = 14x + 8 &amp;&amp; \text{distributivity} \\
+(7x + 4) + 7x + (14x + 8) &amp;= 180 &amp;&amp; \text{substitution} \\
+(7x + 7x + 14x) + (4 + 8) &amp;= 180 &amp;&amp; \text{commutativity, associativity} \\
+28x + 12 &amp;= 180 &amp;&amp; \text{distributivity} \\
+28x + 12 - 12 &amp;= 180 - 12 &amp;&amp; \text{subtraction property of equality} \\
+28x &amp;= 168 &amp;&amp; \text{additive inverse, identity} \\
+\tfrac{1}{28}(28x) &amp;= \tfrac{1}{28}(168) &amp;&amp; \text{multiplication property of equality} \\
+x &amp;= \tfrac{(28)(6)}{28} = 6 &amp;&amp; \text{inverse, identity, cancellation, transitivity} \\
+R &amp;= 7(6) + 4 = 46 &amp;&amp; \text{substitution} \\
+D &amp;= 7(6) = 42 &amp;&amp; \text{substitution} \\
+V &amp;= 14(6) + 8 = 92 &amp;&amp; \text{substitution} \\
+46 + 42 + 92 &amp;= 180 &amp;&amp; \text{verification}
+\end{aligned}"></div>
+<pre><code>\begin{aligned}
+D &amp;= (7x + 4) - 4 = 7x &amp;&amp; \text{associativity, additive inverse, identity} \\
+V &amp;= 2(7x + 4) = 14x + 8 &amp;&amp; \text{distributivity} \\
+(7x + 4) + 7x + (14x + 8) &amp;= 180 &amp;&amp; \text{substitution} \\
+(7x + 7x + 14x) + (4 + 8) &amp;= 180 &amp;&amp; \text{commutativity, associativity} \\
+28x + 12 &amp;= 180 &amp;&amp; \text{distributivity} \\
+28x + 12 - 12 &amp;= 180 - 12 &amp;&amp; \text{subtraction property of equality} \\
+28x &amp;= 168 &amp;&amp; \text{additive inverse, identity} \\
+\tfrac{1}{28}(28x) &amp;= \tfrac{1}{28}(168) &amp;&amp; \text{multiplication property of equality} \\
+x &amp;= \tfrac{(28)(6)}{28} = 6 &amp;&amp; \text{inverse, identity, cancellation, transitivity} \\
+R &amp;= 7(6) + 4 = 46 &amp;&amp; \text{substitution} \\
+D &amp;= 7(6) = 42 &amp;&amp; \text{substitution} \\
+V &amp;= 14(6) + 8 = 92 &amp;&amp; \text{substitution} \\
+46 + 42 + 92 &amp;= 180 &amp;&amp; \text{verification}
+\end{aligned}</code></pre>
+                </details>
+
+
+                <p><strong>See it work.</strong> Move the slider until the bars fill the budget, then step through the equation.</p>
+                <div class="eqc" id="eqc-tok"></div>
+
+                <h2 id="history-version">Business Background</h2>
+
+                <h3>Epochs and Workloads</h3>
+
+                <p><strong>Epoch.</strong> One full pass of a model over its training dataset. A model with 10,000 training images completes one epoch after it has processed all 10,000. Teams set the number of epochs before a run, and each epoch costs about the same compute, so GPU hours grow in step with epochs.</p>
+
+                <p><strong>Workload.</strong> A unit of compute work that a team schedules and pays for. The problem has three. The fine tuning job trains the model. The evaluation job tests it against held out data. The inference load test checks how the model handles production traffic.</p>
+
+                <p><strong>Why a linear equation fits.</strong> Each epoch adds a fixed 7 hours, and setup adds a fixed 4 hours once. A fixed cost per unit plus a fixed fee is a linear expression. The other two workloads depend on the first, so one unknown, the epoch count, sets all three. The 180 hour pool turns the three expressions into one equation.</p>
+
+                <h3>GPU hours and training epochs</h3>
+
+                <p>An epoch is one full pass of a model over its training data, and each pass costs about the same GPU time. That makes GPU hours a cost per epoch plus a fixed setup cost, and the team's weekly allocation sets how many epochs it can afford. Cluster schedulers in research and industry treat this as an allocation problem. <a class="class2" href="https://www.usenix.org/conference/osdi20/presentation/narayanan-deepak" target="_blank" rel="noopener">Gavel</a>, a scheduler from Stanford and Microsoft Research presented at OSDI 2020, expresses its policies as optimization problems that it often solves as linear programs, and it improved average job completion time by 3.5x over policies that ignore hardware differences. Researchers at Politecnico di Milano and IBM use mixed integer linear programs to plan cloud GPU capacity and schedule training jobs together.</p>
+
+                
+                <h3>Token budgets and AI agents</h3>
+
+                <p>A token is the unit a language model reads and writes, and providers bill per token, so a token budget is a cost budget. Each agent spends tokens per task plus a fixed amount for its system prompt, the standing instructions it reads with the work. Providers price that fixed part on its own. <a class="class2" href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Anthropic's prompt caching</a> bills cached prompt reads at 0.1 times the base input price on most models, which cuts the constant term of the equation. In research, <a class="class2" href="https://arxiv.org/abs/2511.21572" target="_blank" rel="noopener">BAMAS</a>, accepted at AAAI 2026, picks the models for a multi agent system with an integer linear program under a fixed budget, and it reports comparable performance at up to 86% lower cost.</p>
+
+                <h2 id="python-version">Python Version</h2>
+
+                <p>Each script asks for the totals and rates of its problem, so it works for any pool or budget with the same structure.</p>
+
+                <p><strong>Problem 1. GPU hours</strong></p>
+<pre><code># What this does. Splits a weekly pool of GPU hours across three AI workloads.
+# Where it came from. An ML platform team shared 180 GPU hours among fine tuning, evaluation, and a load test.
+# The math idea. A linear equation, where we combine like terms and undo each step to find x.
+# You type in. The pool, hours per epoch, setup hours, the evaluation cut, and the load test size.
+# It prints. How many epochs fit and how many GPU hours each workload gets.
+
+# This function does the math.
+def split_gpu_hours(pool, hours_per_epoch, setup_hours, evaluation_cut, load_test_copies):
+    # Count how many copies of the fine tuning hours the three workloads add up to.
+    copies = 1 + 1 + load_test_copies
+    # Hours that grow with each epoch, across all three workloads.
+    per_epoch_total = copies * hours_per_epoch
+    # Hours that stay fixed, no matter how many epochs.
+    fixed_total = copies * setup_hours - evaluation_cut
+    # Take the fixed hours out of the pool, then share the rest by epoch.
+    epochs = (pool - fixed_total) / per_epoch_total
+    # Fine tuning, hours per epoch times epochs plus setup.
+    fine_tuning = hours_per_epoch * epochs + setup_hours
+    # Evaluation, the fine tuning hours minus the cut.
+    evaluation = fine_tuning - evaluation_cut
+    # Load test, the fine tuning hours once per copy.
+    load_test = load_test_copies * fine_tuning
+    return epochs, fine_tuning, evaluation, load_test
+
+# Show a float as a whole number when it has no decimals.
+def tidy(value):
+    value = round(value, 2)
+    return int(value) if value.is_integer() else value
+
+# Tell the reader what we will figure out.
+print("How many training epochs fit in one weekly pool of GPU hours?")
+
+# Ask for each number.
+pool = float(input("Weekly GPU hour pool? "))
+hours_per_epoch = float(input("GPU hours per fine tuning epoch? "))
+setup_hours = float(input("Setup hours for fine tuning? "))
+evaluation_cut = float(input("How many fewer hours evaluation gets than fine tuning? "))
+load_test_copies = float(input("How many times the fine tuning hours the load test gets? "))
+
+# Do the math.
+epochs, fine_tuning, evaluation, load_test = split_gpu_hours(
+    pool, hours_per_epoch, setup_hours, evaluation_cut, load_test_copies)
+
+# Print the answers with words that fit the scenario.
+print("Epochs the team can run this week:", tidy(epochs))
+print("Fine tuning GPU hours:", tidy(fine_tuning))
+print("Evaluation GPU hours:", tidy(evaluation))
+print("Load test GPU hours:", tidy(load_test))</code></pre>
+
+                <p><strong>Problem 2. Token budget</strong></p>
+<pre><code># What this does. Splits a daily token budget across three AI agents.
+# Where it came from. A support team ran research, drafting, and review agents on 180K tokens a day.
+# The math idea. A linear equation, where we combine like terms and undo each step to find x.
+# You type in. The budget, tokens per ticket, the system prompt size, the drafting cut, and the review passes.
+# It prints. How many tickets fit and how many tokens each agent gets.
+
+# This function does the math.
+def split_token_budget(budget, tokens_per_ticket, prompt_tokens, drafting_cut, review_passes):
+    # Count how many copies of the research agent's usage the three agents add up to.
+    copies = 1 + 1 + review_passes
+    # Tokens that grow with each ticket, across all three agents.
+    per_ticket_total = copies * tokens_per_ticket
+    # Tokens that stay fixed, no matter how many tickets.
+    fixed_total = copies * prompt_tokens - drafting_cut
+    # Take the fixed tokens out of the budget, then share the rest by ticket.
+    tickets = (budget - fixed_total) / per_ticket_total
+    # Research agent, tokens per ticket times tickets plus its prompt.
+    research = tokens_per_ticket * tickets + prompt_tokens
+    # Drafting agent, the research amount minus the cut.
+    drafting = research - drafting_cut
+    # Review agent, the research amount once per pass.
+    review = review_passes * research
+    return tickets, research, drafting, review
+
+# Show a float as a whole number when it has no decimals.
+def tidy(value):
+    value = round(value, 2)
+    return int(value) if value.is_integer() else value
+
+# Tell the reader what we will figure out.
+print("How many tickets can three AI agents handle on one daily token budget?")
+
+# Ask for each number, all in thousands of tokens except the passes.
+budget = float(input("Daily token budget, in thousands? "))
+tokens_per_ticket = float(input("Research tokens per ticket, in thousands? "))
+prompt_tokens = float(input("Research system prompt size, in thousands? "))
+drafting_cut = float(input("How many thousand fewer tokens the drafting agent uses? "))
+review_passes = float(input("Number of review passes? "))
+
+# Do the math.
+tickets, research, drafting, review = split_token_budget(
+    budget, tokens_per_ticket, prompt_tokens, drafting_cut, review_passes)
+
+# Print the answers with words that fit the scenario.
+print("Tickets the pilot can handle per day:", tidy(tickets))
+print("Research agent tokens:", tidy(research), "thousand")
+print("Drafting agent tokens:", tidy(drafting), "thousand")
+print("Review agent tokens:", tidy(review), "thousand")</code></pre>
+
+                <p>Paste either script into a Python session in Windows Terminal and enter 180, 7, 4, 4, and 2; each returns 6 with allocations of 46, 42, and 92.</p>
+
+                <h2 id="further-reading">Go Deeper</h2>
+
+                <ul>
+                    <li><a class="class2" href="https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:solve-equations-inequalities" target="_blank" rel="noopener">Khan Academy — Solving Linear Equations</a></li>
+                    <li><a class="class2" href="https://mathworld.wolfram.com/LinearEquation.html" target="_blank" rel="noopener">Wolfram MathWorld — Linear Equation</a></li>
+                    <li><a class="class2" href="https://math.stackexchange.com/questions/tagged/linear-equations" target="_blank" rel="noopener">Mathematics Stack Exchange — Linear Equations</a></li>
+                </ul>
+
+                <span id="insight"></span>
+
+                <div itemtype="backstory" class="author">
+                    <h2>Bibliographic Information</h2>
+                    <span>Author: <a class="class2" href="" itemprop="author">C. L. Palacios</a>,</span>
+                    <time itemprop="datePublished">
+                        <span itemtype="datePublished">December 15, 2026</span>
+                        | <span itemtype="wordCount">free</span>
+                    </time> | <span itemtype="isAccessibleForFree">Open Access</span>
+                    | <span itemtype="isBasedOn">Sources: CL Palacios</span> |
+                    <span id="comments" itemtype="keywords">Sources: Original problem solving</span>
+                </div>
+
+                <div id="recommended"></div>
+
+            </article>
+        </div>
+
+        <div id="us-content_strap_tecnology"></div>
+        <script src="/js/us-content_strap_tecnology.js"></script>
+
+    </main>
+
+    <footer class="contenedorFooter" id="us-footer"></footer>
+    <div class="copyRights" id="copyRights"></div>
+    <script src="/js/us-footer.js"></script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const steps=(v,u,unit,item)=>[
+ {t:`\\begin{aligned}${v[0]}&=7x+4\\\\${v[1]}&=${v[0]}-4\\\\${v[2]}&=2${v[0]}\\\\${v[0]}+${v[1]}+${v[2]}&=180\\end{aligned}`,n:'Setup',g:'',w:`Write each ${u} in terms of x, the number of ${item}s. The total is fixed at 180.`},
+ {t:`${v[1]}=(7x+4)-4=7x+(4-4)=7x`,n:'Associativity, additive inverse, additive identity',g:'(y + z) − z = y + (z − z) = y + 0 = y',w:'Removing the 4 fixed units leaves only the part that grows with x.'},
+ {t:`${v[2]}=2(7x+4)=14x+8`,n:'Distributivity',g:'c(y + z) = cy + cz',w:'Doubling the first bar doubles both of its parts.'},
+ {t:'(7x+4)+7x+(14x+8)=180',n:'Substitution',g:'If y = z, z may replace y',w:'Place each expression into the total.'},
+ {t:'(7x+7x+14x)+(4+8)=180',n:'Commutativity and associativity of addition',g:'y + z = z + y, (y + z) + w = y + (z + w)',w:'Group the blue blocks together and the orange blocks together.'},
+ {t:'28x+12=180',n:'Distributivity, combining like terms',g:'yc + zc = (y + z)c',w:`Each ${item} costs 28 ${unit} across the three ${u}s, plus 12 fixed ${unit}.`},
+ {t:'28x+12-12=180-12',n:'Subtraction property of equality',g:'If y = z, then y − c = z − c',w:'Take the 12 fixed units out of both sides. The balance holds.'},
+ {t:'28x=168',n:'Additive inverse and identity',g:'c − c = 0, y + 0 = y',w:`168 ${unit} remain for ${item}s.`},
+ {t:'\\tfrac{1}{28}(28x)=\\tfrac{1}{28}(168)',n:'Multiplication property of equality',g:'If y = z, then cy = cz',w:'Scale both sides by the same factor to isolate x.'},
+ {t:'x=\\tfrac{(28)(6)}{28}=6',n:'Inverse, identity, cancellation',g:'(1/y)y = 1, 1z = z, (yz)/y = z',w:`168 ${unit} buy 6 ${item}s.`},
+ {t:`\\begin{aligned}${v[0]}&=7(6)+4=46\\\\${v[1]}&=7(6)=42\\\\${v[2]}&=14(6)+8=92\\end{aligned}`,n:'Substitution',g:'If y = z, z may replace y',w:`Put x = 6 back into each ${u}.`},
+ {t:'46+42+92=180',n:'Verification',g:'',w:'The three allocations sum to the total. The answer holds.'}
+];
+const cfgs=[
+ {id:'eqc-gpu',v:['F','E','L'],names:['Fine tuning','Evaluation','Load test'],u:'workload',unit:'GPU hours',item:'epoch',sfx:'',label:'Epochs x',key1:'7x GPU hours, grows with epochs',key2:'4 setup hours',pool:'180 hour pool'},
+ {id:'eqc-tok',v:['R','D','V'],names:['Research agent','Drafting agent','Review agent'],u:'agent',unit:'thousand tokens',item:'ticket',sfx:'K',label:'Tickets x',key1:'7x thousand tokens, grows with tickets',key2:'4K system prompt',pool:'180K budget'}
+];
+const POOL=180,SCALE=150;
+cfgs.forEach(c=>{
+ const el=document.getElementById(c.id);if(!el)return;
+ const S=steps(c.v,c.u,c.unit,c.item);let i=0;
+ el.innerHTML=`<div class="ctrl"><label class="lab" for="${c.id}-x">${c.label}</label><input id="${c.id}-x" type="range" min="0" max="10" step="1" value="3"><span class="xv"></span></div>
+ <div class="rows"></div>
+ <div class="row"><div class="lab">Total<small>${c.v.join(' + ')}</small></div><div class="bar tot"></div><div class="hrs th"></div></div>
+ <div class="verdict"></div>
+ <div class="key"><span><i style="background:var(--sky)"></i>${c.key1}</span><span><i style="background:var(--org)"></i>${c.key2}</span><span><i style="border:2px dashed var(--ink)"></i>${c.pool}</span></div>
+ <div class="steps"><div class="eq"></div><div class="pn"></div><div class="pg"></div><p class="pw"></p>
+ <div class="nav"><button class="prev">Previous</button><button class="next">Next</button></div></div>`;
+ const q=s=>el.querySelector(s),xr=q('input');
+ const seg=(cl,h,t)=>`<div class="seg ${cl}" style="width:${h/SCALE*100}%">${h>=9?t:''}</div>`;
+ const parts=[x=>[['s7',7*x,'7x'],['s4',4,'4']],x=>[['s7',7*x,'7x']],x=>[['s7',7*x,'7x'],['s4',4,'4'],['s7',7*x,'7x'],['s4',4,'4']]];
+ const forms=[`${c.v[0]} = 7x + 4`,`${c.v[1]} = 7x`,`${c.v[2]} = 2(7x + 4)`];
+ function draw(){
+  const x=+xr.value;q('.xv').textContent=x;
+  q('.rows').innerHTML=parts.map((p,k)=>{const s=p(x),h=s.reduce((a,b)=>a+b[1],0);return `<div class="row"><div class="lab">${c.names[k]}<small>${forms[k]}</small></div><div class="bar">${s.map(z=>seg(...z)).join('')}</div><div class="hrs">${h}${c.sfx}</div></div>`}).join('');
+  const t=28*x+12,m=Math.max(POOL,t)*1.05;
+  q('.tot').innerHTML=`<div class="seg s7" style="width:${28*x/m*100}%">${x?'28x = '+28*x:''}</div><div class="seg s4" style="width:${12/m*100}%">12</div><div class="pool" style="left:${POOL/m*100}%"><span>${c.pool}</span></div>`;
+  q('.th').textContent=t+c.sfx;
+  const v=q('.verdict');v.className='verdict'+(t===POOL?' ok':'');
+  v.textContent=t===POOL?`28(${x}) + 12 = 180. The total is used in full, so x = 6.`:t<POOL?`28(${x}) + 12 = ${t}. ${POOL-t} ${c.unit} left unused. Add ${c.item}s.`:`28(${x}) + 12 = ${t}. Over by ${t-POOL} ${c.unit}. Remove ${c.item}s.`;
+ }
+ function show(){
+  const s=S[i];
+  if(window.katex){katex.render(s.t,q('.eq'),{displayMode:true,throwOnError:false})}else{q('.eq').textContent=s.t}
+  q('.pn').textContent=(i?'Step '+i+'. ':'')+s.n;q('.pg').textContent=s.g;q('.pw').textContent=s.w;
+  q('.prev').disabled=i===0;q('.next').disabled=i===S.length-1;
+ }
+ xr.addEventListener('input',draw);
+ q('.prev').addEventListener('click',()=>{i=Math.max(0,i-1);show()});
+ q('.next').addEventListener('click',()=>{i=Math.min(S.length-1,i+1);show()});
+ draw();show();
+});
+if(window.katex)document.querySelectorAll('.latex-eq').forEach(e=>katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:false}));
+}
+</script>
+</body>
+<script src="/js/us-shareInFlex.js"></script>
+<script src="/js/before_body_scripts.js"></script>
+</html>

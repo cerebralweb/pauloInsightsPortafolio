@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Three cloud and AI capacity problems share one mental math method. Use powers of ten to size a fleet in seconds, practice with interactive pages, and reuse a Python script.">
+    <meta name="keywords" content="scientific notation, exponents, mental math, cloud capacity planning, GPU jobs, embedding jobs, business math, Python">
+    <meta name="author" content="C. L. Palacios" />
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1EN9K2MZT9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-1EN9K2MZT9');
+    </script>
+
+    <link rel="stylesheet" href="/css/postStyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;1,200;1,300;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,900;1,900&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>let myCanonical = "https://www.clpalacios.in/a/nine-billion-units-of-work-three-cloud-and-ai-teams-one-fleet-estimate.html";</script>
+    <link rel="canonical" href="https://www.clpalacios.in/a/nine-billion-units-of-work-three-cloud-and-ai-teams-one-fleet-estimate.html" />
+
+    <title>Nine Billion Units of Work, Three Cloud and AI Teams, One Fleet Estimate</title>
+
+    <div>
+        <link rel="apple-touch-icon" sizes="180x180" href="https://www.clpalacios.in/favicon/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="https://www.clpalacios.in/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="https://www.clpalacios.in/favicon/favicon-16x16.png">
+        <link rel="manifest" href="https://www.clpalacios.in/favicon/site.webmanifest">
+        <link rel="mask-icon" href="https://www.clpalacios.in/favicon/safari-pinned-tab.svg" color="#5bbad5">
+        <link rel="shortcut icon" href="https://www.clpalacios.in/favicon/favicon.ico">
+        <meta name="apple-mobile-web-app-title" content="https://www.clpalacios.in">
+        <meta name="application-name" content="https://www.clpalacios.in">
+        <meta name="msapplication-TileColor" content="#2b5797">
+        <meta name="msapplication-config" content="https://www.clpalacios.in/favicon/browserconfig.xml">
+        <meta name="theme-color" content="#ffffff">
+    </div>
+</head>
+
+<body>
+    <header id="us-hexis-top-Nav"></header>
+    <script src="/js/us-hexis-top-Nav.js"></script>
+
+    <main class="contenedorMain">
+
+        <div class="titleFlexContainer">
+            <div class="shareInTitleFlex" id="randomQuote">
+                <p><a id="shareTweet" class="class2" target="_blank" href=""> Tweet it! </a></p>
+                <p id="quoteIntoHtml"> </p>
+                <a id="newQuote" class="class2" href=""> New Quote </a>
+                <script src="/js/randomQuote.js"></script>
+            </div>
+            <div class="articleTitleInFlex">
+                <h3>2026-12-08 <code id="my_social_media"></code></h3>
+                <h1 itemtype="about" itemtype="headline" class="titulosMainForArticles">
+                    NINE BILLION UNITS OF WORK, THREE CLOUD AND AI TEAMS, ONE FLEET ESTIMATE
+                    
+                    
+                </h1>
+            </div>
+        </div>
+
+        <div class="articleFlexContainer">
+
+            <div class="flex_LeftColumnContainerInArticle">
+                <div class="articleInfoInTheFlexContainer" id="us-infoArticle"></div>
+                <div class="webInfoInTheFlexContainer" id="us-fromTheWeb"></div>
+                <script src="/js/us-fromTheWeb.js"></script>
+                <div class="extraInfoInTheFlexContainerIzq" id="contenedorOcultoIzquierda"></div>
+            </div>
+            <script src="/js/us-infoArticle.js"></script>
+
+            <div class="flex_RightColumnContainerInArticle">
+                <div class="newsletterInTheFlexContainer" id="us-newsletter"></div>
+                <div class="extraInfoInTheFlexContainerDerecha" id="contenedorOcultoDerecha"></div>
+            </div>
+            <script src="/js/us-newsletter.js"></script>
+
+            <article itemscope itemtype="http://schema.org/Article"
+                itemprop="articleBody" class="articleInTheFlexContainer">
+
+                <p id="business-problem"><em><span style="color: rgb(248, 156, 8);">In this article ❧ </span>
+                    Capacity planning sits behind every cloud and AI budget. Before a team reserves machines or schedules jobs, someone must estimate how large the fleet has to be, and that estimate shapes cost, risk and launch dates. Consultants often give it aloud in a meeting, before any spreadsheet is open. <dfn>This article shows how powers of ten make that estimate possible in seconds for three different teams, and how interactive pages and Python turn the same logic into practice and a reusable tool.</dfn></em></p>
+
+                <div class="publicidadEnArticulo" id="oculto_publicidadEnArticulo"></div>
+                <script src="/js/us-publicidadEnArticulo.js"></script>
+
+                <h2 id="math-answer">The Problem</h2>
+
+                <p>Three teams face the same type of question. Each has a very large workload and a fixed capacity per unit, and each must say how many units to provision.</p>
+
+                <h3>Problem 1. Cloud instances</h3>
+                <p>An IoT platform runs on a public cloud and must keep 9 billion device connections open. Each virtual machine instance can hold 300 connections at the same time.</p>
+                <p>About how many instances does the platform need?</p>
+
+                <details>
+                    <summary><strong>Click to Reveal the Answer</strong></summary>
+
+                    <p><strong>Correct Answer: About 30 million instances ✅</strong></p>
+
+                    <p>Write both numbers as a single digit times a power of ten. <strong>Divide the digits</strong> and <strong>subtract the exponents</strong>.</p>
+
+                    <div class="bannerTwitero">
+                        <h2>Step-by-Step Breakdown</h2>
+                        <p>The following sequence shows how the final amount is derived:</p>
+                        <ol>
+                            <li><strong>Total connections:</strong> 9,000,000,000 = 9 × 10<sup>9</sup></li>
+                            <li><strong>Connections per instance:</strong> 300 = 3 × 10<sup>2</sup></li>
+                            <li><strong>Set up the division:</strong> (9 × 10<sup>9</sup>) ÷ (3 × 10<sup>2</sup>)</li>
+                            <li><strong>Divide the digits:</strong> 9 ÷ 3 = 3</li>
+                            <li><strong>Subtract the exponents:</strong> 9 − 2 = 7, so 10<sup>7</sup></li>
+                            <li><strong>Combine:</strong> 3 × 10<sup>7</sup> = 30,000,000</li>
+                            <li><strong>Conclusion:</strong> The team needs about 30 million instances.</li>
+                        </ol>
+                    </div>
+                </details>
+
+                <h3>Problem 2. GPU jobs</h3>
+                <p>A retail AI team must run 9 billion product images through a computer vision model. Each GPU job can process 300 images.</p>
+                <p>About how many GPU jobs does the team need to schedule?</p>
+
+                <details>
+                    <summary><strong>Click to Reveal the Answer</strong></summary>
+
+                    <p><strong>Correct Answer: About 30 million GPU jobs ✅</strong></p>
+
+                    <p>Write both numbers as a single digit times a power of ten. <strong>Divide the digits</strong> and <strong>subtract the exponents</strong>.</p>
+
+                    <div class="bannerTwitero">
+                        <h2>Step-by-Step Breakdown</h2>
+                        <p>The following sequence shows how the final amount is derived:</p>
+                        <ol>
+                            <li><strong>Total images:</strong> 9,000,000,000 = 9 × 10<sup>9</sup></li>
+                            <li><strong>Images per GPU job:</strong> 300 = 3 × 10<sup>2</sup></li>
+                            <li><strong>Set up the division:</strong> (9 × 10<sup>9</sup>) ÷ (3 × 10<sup>2</sup>)</li>
+                            <li><strong>Divide the digits:</strong> 9 ÷ 3 = 3</li>
+                            <li><strong>Subtract the exponents:</strong> 9 − 2 = 7, so 10<sup>7</sup></li>
+                            <li><strong>Combine:</strong> 3 × 10<sup>7</sup> = 30,000,000</li>
+                            <li><strong>Conclusion:</strong> The team needs about 30 million GPU jobs.</li>
+                        </ol>
+                    </div>
+                </details>
+
+                <h3>Problem 3. Embedding jobs</h3>
+                <p>A customer support team builds a retrieval assistant over 9 billion knowledge base documents. Each embedding job can process 300 documents.</p>
+                <p>About how many embedding jobs does the indexing pipeline need?</p>
+
+                <details>
+                    <summary><strong>Click to Reveal the Answer</strong></summary>
+
+                    <p><strong>Correct Answer: About 30 million embedding jobs ✅</strong></p>
+
+                    <p>Write both numbers as a single digit times a power of ten. <strong>Divide the digits</strong> and <strong>subtract the exponents</strong>.</p>
+
+                    <div class="bannerTwitero">
+                        <h2>Step-by-Step Breakdown</h2>
+                        <p>The following sequence shows how the final amount is derived:</p>
+                        <ol>
+                            <li><strong>Total documents:</strong> 9,000,000,000 = 9 × 10<sup>9</sup></li>
+                            <li><strong>Documents per embedding job:</strong> 300 = 3 × 10<sup>2</sup></li>
+                            <li><strong>Set up the division:</strong> (9 × 10<sup>9</sup>) ÷ (3 × 10<sup>2</sup>)</li>
+                            <li><strong>Divide the digits:</strong> 9 ÷ 3 = 3</li>
+                            <li><strong>Subtract the exponents:</strong> 9 − 2 = 7, so 10<sup>7</sup></li>
+                            <li><strong>Combine:</strong> 3 × 10<sup>7</sup> = 30,000,000</li>
+                            <li><strong>Conclusion:</strong> The team needs about 30 million embedding jobs.</li>
+                        </ol>
+                    </div>
+                </details>
+
+                <p class="insight"><em>Billions and hundreds differ by seven powers of ten, so the answer lands in the tens of millions before any digit is divided.</em></p>
+
+                <h2 id="interactive-version">Interactive Practice</h2>
+
+                <p>Each tool below runs on this page. Type the three mental math moves, check the order of magnitude, and test other scenarios with the sliders.</p>
+
+                <style>
+                    .mmw{border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:16px;margin:16px 0}
+                    .mmw h3{margin-top:0}
+                    .mmw .mm-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+                    .mmw .mm-row label{flex:1 1 240px}
+                    .mmw input[type=text]{width:100px;font:600 17px monospace;padding:6px 8px;text-align:right;border:1px solid rgba(128,128,128,.6);border-radius:6px}
+                    .mmw .mm-fb{min-width:140px;font-size:.9em}
+                    .mmw .mm-ok{color:#1f7a4d;font-weight:600}
+                    .mmw .mm-no{color:#a4501d}
+                    .mmw .mm-formula{font:600 17px monospace;padding:8px 10px;border:1px solid rgba(128,128,128,.4);border-radius:6px;overflow-x:auto;white-space:nowrap}
+                    .mmw button{font:600 15px inherit;padding:7px 12px;margin:6px 6px 0 0;border-radius:6px;border:1px solid #1b5fa8;background:#1b5fa8;color:#fff;cursor:pointer}
+                    .mmw button.mm-ghost{background:transparent;color:#1b5fa8}
+                    .mmw button.mm-right{background:#1f7a4d;border-color:#1f7a4d}
+                    .mmw button.mm-wrong{background:transparent;border-color:#a4501d;color:#a4501d}
+                    .mmw .mm-sl{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:2px 10px;align-items:center;margin:8px 0}
+                    .mmw .mm-sl label{grid-column:1/-1;font-size:.9em}
+                    .mmw .mm-sl input{width:100%}
+                    .mmw .mm-sl output{font:600 15px monospace;text-align:right}
+                    .mmw .mm-big{font-size:1.6em;font-weight:700;margin:10px 0 2px}
+                    .mmw .mm-rule{font:14px monospace;overflow-x:auto;white-space:nowrap}
+                </style>
+
+                <div class="mmw" data-total="connections" data-cap="connections per instance" data-result="instances">
+                    <h3>Problem 1, Cloud Instance Sizing</h3>
+                    <p>Type each answer. The page checks it as you type.</p>
+                    <div class="mm-row"><label for="az1">Move 1. Write 9,000,000,000 (connections) as 9 × 10 to the power of what?</label>
+                        <input type="text" id="az1" class="z1" inputmode="numeric" autocomplete="off"><span class="mm-fb f1"></span></div>
+                    <div class="mm-row"><label for="az2">Move 1 again. Write 300 (connections per instance) as 3 × 10 to the power of what?</label>
+                        <input type="text" id="az2" class="z2" inputmode="numeric" autocomplete="off"><span class="mm-fb f2"></span></div>
+                    <div class="mm-row"><label for="az3">Move 2. Divide the leading digits. 9 ÷ 3 equals</label>
+                        <input type="text" id="az3" class="z3" inputmode="numeric" autocomplete="off"><span class="mm-fb f3"></span></div>
+                    <div class="mm-row"><label for="az4">Move 3. Subtract the exponents. 9 minus 2 equals</label>
+                        <input type="text" id="az4" class="z4" inputmode="numeric" autocomplete="off"><span class="mm-fb f4"></span></div>
+                    <div class="mm-formula assembled" aria-live="polite">Answer so far  ?</div>
+                    <button type="button" class="mm-ghost reveal">Show the answers</button><button type="button" class="mm-ghost clear">Clear</button>
+
+                    <h4>Check the order of magnitude</h4>
+                    <p>Which size fits the number of instances?</p>
+                    <div class="opts">
+                        <button type="button" class="mm-ghost opt" data-v="3">3 million</button>
+                        <button type="button" class="mm-ghost opt" data-v="30">30 million</button>
+                        <button type="button" class="mm-ghost opt" data-v="300">300 million</button>
+                    </div>
+                    <div class="mm-fb ofb" aria-live="polite"></div>
+
+                    <h4>Test another scenario</h4>
+                    <div class="mm-sl"><label for="atc">Leading digit of the connections</label><input type="range" id="atc" class="tc" min="1" max="9" value="9"><output class="tco">9</output></div>
+                    <div class="mm-sl"><label for="ate">Power of ten of the connections</label><input type="range" id="ate" class="te" min="6" max="12" value="9"><output class="teo">9</output></div>
+                    <div class="mm-sl"><label for="acc">Leading digit of the connections per instance</label><input type="range" id="acc" class="cc" min="1" max="9" value="3"><output class="cco">3</output></div>
+                    <div class="mm-sl"><label for="ace">Power of ten of the connections per instance</label><input type="range" id="ace" class="ce" min="0" max="4" value="2"><output class="ceo">2</output></div>
+                    <div class="mm-rule rule"></div>
+                    <div class="mm-big big"></div>
+                    <div class="say"></div>
+                    <button type="button" class="mm-ghost back">Back to the original numbers</button>
+                </div>
+
+                <div class="mmw" data-total="images" data-cap="images per GPU job" data-result="GPU jobs">
+                    <h3>Problem 2, GPU Job Planner</h3>
+                    <p>Type each answer. The page checks it as you type.</p>
+                    <div class="mm-row"><label for="bz1">Move 1. Write 9,000,000,000 (images) as 9 × 10 to the power of what?</label>
+                        <input type="text" id="bz1" class="z1" inputmode="numeric" autocomplete="off"><span class="mm-fb f1"></span></div>
+                    <div class="mm-row"><label for="bz2">Move 1 again. Write 300 (images per GPU job) as 3 × 10 to the power of what?</label>
+                        <input type="text" id="bz2" class="z2" inputmode="numeric" autocomplete="off"><span class="mm-fb f2"></span></div>
+                    <div class="mm-row"><label for="bz3">Move 2. Divide the leading digits. 9 ÷ 3 equals</label>
+                        <input type="text" id="bz3" class="z3" inputmode="numeric" autocomplete="off"><span class="mm-fb f3"></span></div>
+                    <div class="mm-row"><label for="bz4">Move 3. Subtract the exponents. 9 minus 2 equals</label>
+                        <input type="text" id="bz4" class="z4" inputmode="numeric" autocomplete="off"><span class="mm-fb f4"></span></div>
+                    <div class="mm-formula assembled" aria-live="polite">Answer so far  ?</div>
+                    <button type="button" class="mm-ghost reveal">Show the answers</button><button type="button" class="mm-ghost clear">Clear</button>
+
+                    <h4>Check the order of magnitude</h4>
+                    <p>Which size fits the number of GPU jobs?</p>
+                    <div class="opts">
+                        <button type="button" class="mm-ghost opt" data-v="3">3 million</button>
+                        <button type="button" class="mm-ghost opt" data-v="30">30 million</button>
+                        <button type="button" class="mm-ghost opt" data-v="300">300 million</button>
+                    </div>
+                    <div class="mm-fb ofb" aria-live="polite"></div>
+
+                    <h4>Test another scenario</h4>
+                    <div class="mm-sl"><label for="btc">Leading digit of the images</label><input type="range" id="btc" class="tc" min="1" max="9" value="9"><output class="tco">9</output></div>
+                    <div class="mm-sl"><label for="bte">Power of ten of the images</label><input type="range" id="bte" class="te" min="6" max="12" value="9"><output class="teo">9</output></div>
+                    <div class="mm-sl"><label for="bcc">Leading digit of the images per GPU job</label><input type="range" id="bcc" class="cc" min="1" max="9" value="3"><output class="cco">3</output></div>
+                    <div class="mm-sl"><label for="bce">Power of ten of the images per GPU job</label><input type="range" id="bce" class="ce" min="0" max="4" value="2"><output class="ceo">2</output></div>
+                    <div class="mm-rule rule"></div>
+                    <div class="mm-big big"></div>
+                    <div class="say"></div>
+                    <button type="button" class="mm-ghost back">Back to the original numbers</button>
+                </div>
+
+                <div class="mmw" data-total="documents" data-cap="documents per embedding job" data-result="embedding jobs">
+                    <h3>Problem 3, Embedding Job Estimator</h3>
+                    <p>Type each answer. The page checks it as you type.</p>
+                    <div class="mm-row"><label for="cz1">Move 1. Write 9,000,000,000 (documents) as 9 × 10 to the power of what?</label>
+                        <input type="text" id="cz1" class="z1" inputmode="numeric" autocomplete="off"><span class="mm-fb f1"></span></div>
+                    <div class="mm-row"><label for="cz2">Move 1 again. Write 300 (documents per embedding job) as 3 × 10 to the power of what?</label>
+                        <input type="text" id="cz2" class="z2" inputmode="numeric" autocomplete="off"><span class="mm-fb f2"></span></div>
+                    <div class="mm-row"><label for="cz3">Move 2. Divide the leading digits. 9 ÷ 3 equals</label>
+                        <input type="text" id="cz3" class="z3" inputmode="numeric" autocomplete="off"><span class="mm-fb f3"></span></div>
+                    <div class="mm-row"><label for="cz4">Move 3. Subtract the exponents. 9 minus 2 equals</label>
+                        <input type="text" id="cz4" class="z4" inputmode="numeric" autocomplete="off"><span class="mm-fb f4"></span></div>
+                    <div class="mm-formula assembled" aria-live="polite">Answer so far  ?</div>
+                    <button type="button" class="mm-ghost reveal">Show the answers</button><button type="button" class="mm-ghost clear">Clear</button>
+
+                    <h4>Check the order of magnitude</h4>
+                    <p>Which size fits the number of embedding jobs?</p>
+                    <div class="opts">
+                        <button type="button" class="mm-ghost opt" data-v="3">3 million</button>
+                        <button type="button" class="mm-ghost opt" data-v="30">30 million</button>
+                        <button type="button" class="mm-ghost opt" data-v="300">300 million</button>
+                    </div>
+                    <div class="mm-fb ofb" aria-live="polite"></div>
+
+                    <h4>Test another scenario</h4>
+                    <div class="mm-sl"><label for="ctc">Leading digit of the documents</label><input type="range" id="ctc" class="tc" min="1" max="9" value="9"><output class="tco">9</output></div>
+                    <div class="mm-sl"><label for="cte">Power of ten of the documents</label><input type="range" id="cte" class="te" min="6" max="12" value="9"><output class="teo">9</output></div>
+                    <div class="mm-sl"><label for="ccc">Leading digit of the documents per embedding job</label><input type="range" id="ccc" class="cc" min="1" max="9" value="3"><output class="cco">3</output></div>
+                    <div class="mm-sl"><label for="cce">Power of ten of the documents per embedding job</label><input type="range" id="cce" class="ce" min="0" max="4" value="2"><output class="ceo">2</output></div>
+                    <div class="mm-rule rule"></div>
+                    <div class="mm-big big"></div>
+                    <div class="say"></div>
+                    <button type="button" class="mm-ghost back">Back to the original numbers</button>
+                </div>
+
+                <script>
+                (function () {
+                    var answers = { z1: 9, z2: 2, z3: 3, z4: 7 };
+                    var hints = { z1: "Count the zeros after the 9.", z2: "Count the zeros after the 3.", z3: "How many 3s fit in 9?", z4: "Take the smaller exponent from the larger." };
+                    function fmt(n) { return n.toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+                    function init(root) {
+                        var q = function (c) { return root.querySelector("." + c); };
+                        var res = root.getAttribute("data-result");
+                        function check(i) {
+                            var id = "z" + i, v = q(id).value.trim(), f = q("f" + i);
+                            if (v === "") { f.textContent = ""; f.className = "mm-fb f" + i; return; }
+                            if (Number(v) === answers[id]) { f.textContent = "Correct"; f.className = "mm-fb mm-ok f" + i; }
+                            else { f.textContent = hints[id]; f.className = "mm-fb mm-no f" + i; }
+                        }
+                        function assemble() {
+                            var d = q("z3").value.trim(), e = q("z4").value.trim();
+                            var ok = d !== "" && e !== "" && Number(d) === answers.z3 && Number(e) === answers.z4;
+                            q("assembled").textContent = ok ? "Answer  3 × 10^7 = 30,000,000 " + res : "Answer so far  ?";
+                        }
+                        [1, 2, 3, 4].forEach(function (i) {
+                            q("z" + i).addEventListener("input", function () { check(i); assemble(); });
+                        });
+                        q("reveal").addEventListener("click", function () {
+                            [1, 2, 3, 4].forEach(function (i) { q("z" + i).value = answers["z" + i]; check(i); }); assemble();
+                        });
+                        q("clear").addEventListener("click", function () {
+                            [1, 2, 3, 4].forEach(function (i) { q("z" + i).value = ""; check(i); }); assemble();
+                        });
+                        var opts = root.querySelectorAll(".opt");
+                        Array.prototype.forEach.call(opts, function (b) {
+                            b.addEventListener("click", function () {
+                                Array.prototype.forEach.call(opts, function (x) { x.classList.remove("mm-right", "mm-wrong"); });
+                                var o = q("ofb");
+                                if (b.getAttribute("data-v") === "30") {
+                                    b.classList.add("mm-right");
+                                    o.textContent = "Correct. 9 billion is 9 × 10^9 and 300 is 3 × 10^2, so the answer sits near 10^7, which is tens of millions.";
+                                    o.className = "mm-fb mm-ok ofb";
+                                } else {
+                                    b.classList.add("mm-wrong");
+                                    o.textContent = "Not yet. Compare the powers of ten, 10^9 against 10^2. The gap is 10^7.";
+                                    o.className = "mm-fb mm-no ofb";
+                                }
+                            });
+                        });
+                        function sim() {
+                            var tc = +q("tc").value, te = +q("te").value, cc = +q("cc").value, ce = +q("ce").value;
+                            q("tco").textContent = tc; q("teo").textContent = te; q("cco").textContent = cc; q("ceo").textContent = ce;
+                            var c = tc / cc, e = te - ce, val = c * Math.pow(10, e);
+                            q("rule").textContent = "(" + tc + " ÷ " + cc + ") × 10^(" + te + " − " + ce + ") = " + fmt(Math.round(c * 100) / 100) + " × 10^" + e;
+                            q("big").textContent = fmt(val);
+                            q("say").textContent = "About " + fmt(Math.round(c * 10) / 10) + " × 10^" + e + " " + res + (Number.isInteger(c) ? "" : ". The digits do not divide evenly, so round for a quick estimate.");
+                        }
+                        ["tc", "te", "cc", "ce"].forEach(function (c) { q(c).addEventListener("input", sim); });
+                        q("back").addEventListener("click", function () { q("tc").value = 9; q("te").value = 9; q("cc").value = 3; q("ce").value = 2; sim(); });
+                        sim();
+                    }
+                    Array.prototype.forEach.call(document.querySelectorAll(".mmw"), init);
+                })();
+                </script>
+
+                
+                <h2 id="history-version">Historical Background</h2>
+
+                <p>Merchants gained a base ten system for fractions in 1585, when Simon Stevin published a short booklet on decimals addressed to traders, surveyors and mint masters. Early in the next century, John Napier and Henry Briggs built tables of logarithms to base ten, which tied multiplication and division to the powers of ten. Descartes then fixed the raised exponent notation in 1637. Consulting teams use the same habit today when they size a market or a fleet, because it tells them how large an answer should be before they check the digits.</p>
+
+                <h2 id="python-version">Python Version</h2>
+
+                <p>The script lets you pick one of the three teams, enter the workload and the capacity per unit, and prints how many units to provision for any pair of numbers.</p>
+
+                <pre><code># What this does: works out how many units a team needs to handle a very large workload.
+# Where it came from: three teams each had 9 billion items and a unit that handled 300.
+# The math idea: divide the total by the amount one unit can handle.
+# You type in: which team you want, the total workload, and what one unit can handle.
+# It prints: about how many units the team needs.
+
+# This list holds the three teams and the words each one uses.
+teams = {
+    "1": ("cloud instances", "device connections", "connections one instance can hold"),
+    "2": ("GPU jobs", "product images", "images one GPU job can process"),
+    "3": ("embedding jobs", "knowledge base documents", "documents one embedding job can process"),
+}
+
+# This function does the math.
+def units_needed(total_workload, capacity_per_unit):
+    # Divide the total by what one unit can handle.
+    return total_workload / capacity_per_unit
+
+# Ask which team to work on.
+print("Pick a team. 1 = cloud instances, 2 = GPU jobs, 3 = embedding jobs.")
+choice = input("Team number: ")
+
+# Look up the words for that team.
+unit_name, workload_name, capacity_name = teams[choice]
+
+# Ask for the total workload. You can type 9e9 for 9 billion.
+total_workload = float(input("Total " + workload_name + " (e.g. 9e9): "))
+
+# Ask for what one unit can handle. You can type 3e2 for 300.
+capacity_per_unit = float(input("How many " + capacity_name + " (e.g. 300): "))
+
+# Do the math.
+result = units_needed(total_workload, capacity_per_unit)
+
+# Show a whole number when the answer has no leftover.
+result = int(result) if result.is_integer() else result
+
+# Print the answer with commas so big numbers are easy to read.
+print("Number of " + unit_name + " needed:", format(result, ","))</code></pre>
+
+                
+                <p>A second version rounds up to whole units, because a half filled instance or job still counts as one. It also prints the answer as a digit times a power of ten, which matches the mental math check.</p>
+
+                <pre><code># What this does: works out how many whole units a team needs, rounded up.
+# Where it came from: three teams each had 9 billion items and a unit that handled 300.
+# The math idea: divide the total by what one unit handles, then round up to a whole unit.
+# You type in: which team you want, the total workload, and what one unit can handle.
+# It prints: the units needed, also written as a digit times a power of ten.
+
+# Bring in the tool that rounds numbers up.
+import math
+
+# This list holds the three teams and the words each one uses.
+teams = {
+    "1": ("cloud instances", "device connections", "connections one instance can hold"),
+    "2": ("GPU jobs", "product images", "images one GPU job can process"),
+    "3": ("embedding jobs", "knowledge base documents", "documents one embedding job can process"),
+}
+
+# This function does the math.
+def units_needed(total_workload, capacity_per_unit):
+    # Divide, then round up so no item is left without a unit.
+    return math.ceil(total_workload / capacity_per_unit)
+
+# Ask which team to work on.
+print("Pick a team. 1 = cloud instances, 2 = GPU jobs, 3 = embedding jobs.")
+choice = input("Team number: ")
+
+# Look up the words for that team.
+unit_name, workload_name, capacity_name = teams[choice]
+
+# Ask for the total workload. You can type 9e9 for 9 billion.
+total_workload = float(input("Total " + workload_name + " (e.g. 9e9): "))
+
+# Ask for what one unit can handle. You can type 3e2 for 300.
+capacity_per_unit = float(input("How many " + capacity_name + " (e.g. 300): "))
+
+# Do the math.
+result = units_needed(total_workload, capacity_per_unit)
+
+# Print the answer with commas.
+print("Number of " + unit_name + " needed:", format(result, ","))
+
+# Print the same answer as a digit times a power of ten, for a quick size check.
+print("In short form:", format(result, ".1e"))</code></pre>
+
+                <p>Paste either script into Windows Terminal after typing <code>python</code>, choose a team, enter 9e9 and 300, and it returns 30,000,000. The second script also prints 3.0e+07.</p>
+
+                <h2 id="further-reading">Go Deeper</h2>
+
+                <ul>
+                    <li><a class="class2" href="https://www.khanacademy.org/math/pre-algebra/pre-algebra-exponents-radicals/pre-algebra-sci-notation" target="_blank" rel="noopener">Khan Academy — Scientific Notation</a></li>
+                    <li><a class="class2" href="https://mathworld.wolfram.com/ScientificNotation.html" target="_blank" rel="noopener">Wolfram MathWorld — Scientific Notation</a></li>
+                    <li><a class="class2" href="https://math.stackexchange.com/questions/tagged/scientific-notation" target="_blank" rel="noopener">Mathematics Stack Exchange — Scientific Notation</a></li>
+                </ul>
+
+                <span id="insight"></span>
+
+                <div itemtype="backstory" class="author">
+                    <h2>Bibliographic Information</h2>
+                    <span>Author: <a class="class2" href="" itemprop="author">C. L. Palacios</a>,</span>
+                    <time itemprop="datePublished">
+                        <span itemtype="datePublished">December 8, 2026</span>
+                        | <span itemtype="wordCount">free</span>
+                    </time> | <span itemtype="isAccessibleForFree">Open Access</span>
+                    | <span itemtype="isBasedOn">Sources: CL Palacios</span> |
+                    <span id="comments" itemtype="keywords">Sources: Original problem solving</span>
+                </div>
+
+                <div id="recommended"></div>
+
+            </article>
+        </div>
+
+        <div id="us-content_strap_tecnology"></div>
+        <script src="/js/us-content_strap_tecnology.js"></script>
+
+    </main>
+
+    <footer class="contenedorFooter" id="us-footer"></footer>
+    <div class="copyRights" id="copyRights"></div>
+    <script src="/js/us-footer.js"></script>
+
+</body>
+<script src="/js/us-shareInFlex.js"></script>
+<script src="/js/before_body_scripts.js"></script>
+</html>

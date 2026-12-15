@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description"
+        content="Two groups of SaaS accounts, one with a recommendation engine and one without, are compared on mean annual revenue and on mean absolute deviation to decide whether the investment pays.">
+    <meta name="keywords"
+        content="mean absolute deviation, MAD, comparing two distributions, interactive dot plot, SaaS revenue per account, recommendation engine, descriptive statistics, business math">
+    <meta name="author" content="C. L. Palacios" />
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1EN9K2MZT9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-1EN9K2MZT9');
+    </script>
+
+    <link rel="stylesheet" href="/css/postStyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;1,200;1,300;1,400;1,600&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,900;1,900&family=Source+Serif+Pro:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <script>let myCanonical = "https://www.clpalacios.in/a/when-fifteen-accounts-decide-whether-the-recommendation-engine-stays-funded.html";</script>
+    <link rel="canonical"
+        href="https://www.clpalacios.in/a/when-fifteen-accounts-decide-whether-the-recommendation-engine-stays-funded.html" />
+
+    <title>When Fifteen Accounts Decide Whether the Recommendation Engine Stays Funded</title>
+
+    <div>
+        <link rel="apple-touch-icon" sizes="180x180" href="https://www.clpalacios.in/favicon/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="https://www.clpalacios.in/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="https://www.clpalacios.in/favicon/favicon-16x16.png">
+        <link rel="manifest" href="https://www.clpalacios.in/favicon/site.webmanifest">
+        <link rel="mask-icon" href="https://www.clpalacios.in/favicon/safari-pinned-tab.svg" color="#5bbad5">
+        <link rel="shortcut icon" href="https://www.clpalacios.in/favicon/favicon.ico">
+        <meta name="apple-mobile-web-app-title" content="https://www.clpalacios.in">
+        <meta name="application-name" content="https://www.clpalacios.in">
+        <meta name="msapplication-TileColor" content="#2b5797">
+        <meta name="msapplication-config" content="https://www.clpalacios.in/favicon/browserconfig.xml">
+        <meta name="theme-color" content="#ffffff">
+    </div>
+</head>
+
+<body>
+    <header id="us-hexis-top-Nav"></header>
+    <script src="/js/us-hexis-top-Nav.js"></script>
+
+    <main class="contenedorMain">
+
+        <div class="titleFlexContainer">
+            <div class="shareInTitleFlex" id="randomQuote">
+                <p><a id="shareTweet" class="class2" target="_blank" href=""> Tweet it! </a></p>
+                <p id="quoteIntoHtml"> </p>
+                <a id="newQuote" class="class2" href=""> New Quote </a>
+                <script src="/js/randomQuote.js"></script>
+            </div>
+            <div class="articleTitleInFlex">
+                <h3>December 11, 2026 <code id="my_social_media"></code></h3>
+                <h1 itemtype="about" itemtype="headline" class="titulosMainForArticles">
+                    WHEN FIFTEEN ACCOUNTS DECIDE WHETHER THE RECOMMENDATION ENGINE STAYS FUNDED
+
+
+
+                </h1>
+            </div>
+        </div>
+
+        <div class="articleFlexContainer">
+
+            <div class="flex_LeftColumnContainerInArticle">
+                <div class="articleInfoInTheFlexContainer" id="us-infoArticle"></div>
+                <div class="webInfoInTheFlexContainer" id="us-fromTheWeb"></div>
+                <script src="/js/us-fromTheWeb.js"></script>
+                <div class="extraInfoInTheFlexContainerIzq" id="contenedorOcultoIzquierda"></div>
+            </div>
+            <script src="/js/us-infoArticle.js"></script>
+
+            <div class="flex_RightColumnContainerInArticle">
+                <div class="newsletterInTheFlexContainer" id="us-newsletter"></div>
+                <div class="extraInfoInTheFlexContainerDerecha" id="contenedorOcultoDerecha"></div>
+            </div>
+            <script src="/js/us-newsletter.js"></script>
+
+            <article itemscope itemtype="http://schema.org/Article" itemprop="articleBody"
+                class="articleInTheFlexContainer">
+
+                <p id="business-problem"><em><span style="color: rgb(248, 156, 8);">In this article ❧ </span>
+                        A product investment is defended with an average and attacked with a counterexample. The average
+                        alone settles nothing, because two groups can differ on their centers and still overlap so much
+                        that the difference carries no weight. <dfn>This problem shows how the spread of each group,
+                            measured as a typical distance from its own mean, turns a gap in revenue into a verdict a
+                            finance team can act on.</dfn></em></p>
+
+                <div class="publicidadEnArticulo" id="oculto_publicidadEnArticulo"></div>
+                <script src="/js/us-publicidadEnArticulo.js"></script>
+
+                <h2 id="math-answer">The Problem</h2>
+
+                <p>A SaaS company is debating whether its recommendation engine is worth the investment. The table shows
+                    annual revenue, rounded to the nearest thousand dollars, from 15 accounts that adopted the
+                    recommendation engine and 15 accounts that did not. All 30 accounts are in their second year of
+                    subscription.</p>
+
+                <table>
+                    <tr>
+                        <th>Adopted engine</th>
+                        <td>41</td>
+                        <td>67</td>
+                        <td>53</td>
+                        <td>48</td>
+                        <td>45</td>
+                        <td>60</td>
+                        <td>59</td>
+                        <td>55</td>
+                        <td>52</td>
+                        <td>52</td>
+                        <td>50</td>
+                        <td>59</td>
+                        <td>44</td>
+                        <td>49</td>
+                        <td>52</td>
+                    </tr>
+                    <tr>
+                        <th>No engine</th>
+                        <td>23</td>
+                        <td>33</td>
+                        <td>36</td>
+                        <td>29</td>
+                        <td>25</td>
+                        <td>43</td>
+                        <td>42</td>
+                        <td>38</td>
+                        <td>27</td>
+                        <td>25</td>
+                        <td>33</td>
+                        <td>41</td>
+                        <td>29</td>
+                        <td>33</td>
+                        <td>35</td>
+                    </tr>
+                </table>
+
+                <p>Four questions follow from the table.</p>
+                <ul>
+                    <li>a) Calculate the <strong>difference between the sample mean revenue</strong> for accounts that
+                        adopted the engine and accounts that did not.</li>
+                    <li>b) On the same scale, draw dot plots of the two <strong>distributions</strong> and discuss the
+                        <strong>variability</strong> in each.</li>
+                    <li>c) Calculate the MAD for each distribution. <strong> MAD stands for mean absolute deviation. It
+                            is the average distance between each value and the mean of its own group.</strong> (Find the
+                        mean of the group, measure how far each value sits from it, Average those distances).
+                        <strong>Compare the variability between the 2 MADs </strong> (divide the gap between the two
+                        means by the larger MAD: 52.4 minus 32.8, gives 19.Divide the gap, 19.6 divided by 5.17, gives
+                        3.79). Is it about the same? Interpret the MADs in the context of the problem.</li>
+                    <li>d) MAD tells you how spread out one group is around its own mean (it reports the ordinary amount
+                        of wobble inside that group). Dollars alone mean nothing until you know how much accounts change
+                        inside each group. A gap of 19.6 is large if accounts typically vary by 5, and small if they
+                        typically vary by 20; the threshold is about 2 MADs; Below 2, the gap sits within the noise and
+                        you cannot claim a difference. Based on your calculations, is the recommendation engine worth
+                        the investment? Part of your reasoning should involve the number of MADs that separate the
+                        sample means.</li>
+                </ul>
+
+                <details>
+                    <summary><strong>Click to Reveal the Answer</strong></summary>
+
+                    <p><strong>Correct Answer: d) a separation of 3.79 MADs, so the engine is worth the investment
+                            ✅</strong></p>
+
+                    <h2>Math Solution</h2>
+
+                    <p>Each group is reduced to two numbers, a center and a typical distance from that center. The gap
+                        between the two centers is <strong>19.6</strong> thousand dollars. Dividing that gap by the
+                        typical distance, <strong>5.17</strong>, restates it as <strong>3.79</strong> typical distances,
+                        which is the unit that makes the two groups comparable.</p>
+
+                    <p class="insight"><em>A gap worth about 2 MADs or more marks a difference between populations, and
+                            3.79 clears that mark with room to spare.</em></p>
+
+                    <div class="bannerTwitero">
+                        <h2>Step-by-Step Breakdown</h2>
+                        <p>The following sequence shows how the final amount is derived:</p>
+                        <ol>
+                            <li><strong>Mean revenue, adopters:</strong> 786 divided by 15 gives 52.4 thousand dollars
+                            </li>
+                            <li><strong>Mean revenue, non adopters:</strong> 492 divided by 15 gives 32.8 thousand
+                                dollars</li>
+                            <li><strong>Difference of means:</strong> 52.4 minus 32.8 gives 19.6 thousand dollars</li>
+                            <li><strong>MAD, adopters:</strong> absolute deviations from 52.4 total 77.2, and 77.2
+                                divided by 15 gives 5.15</li>
+                            <li><strong>MAD, non adopters:</strong> absolute deviations from 32.8 total 77.6, and 77.6
+                                divided by 15 gives 5.17</li>
+                            <li><strong>Variability check:</strong> 5.15 against 5.17, so the two spreads are similar.
+                                The 2 groups have similar variability.</li>
+                            <li><strong>Separation in MADs:</strong> 19.6 divided by 5.17 gives 3.79</li>
+                            <li><strong>Divisor choice:</strong> the larger MAD is used, which yields the smaller count
+                                and the more cautious reading</li>
+                            <li><strong>Conclusion:</strong> accounts with the engine run 19.6 thousand dollars ahead on
+                                average, a gap of 3.79 typical deviations, so the revenue difference is real and the
+                                engine earns its funding</li>
+
+                        </ol>
+                    </div>
+                </details>
+
+                <h2 id="history-version">Historical Background</h2>
+
+                <p>Measuring how far a set of observations sits from its own center was a practical problem before it
+                    was a theoretical one. Astronomers of the eighteenth century repeated the same measurement many
+                    times and had to state how much their readings wandered, and the earliest answers averaged the plain
+                    distances from the mean, without squaring them.</p>
+
+                <p>Squared deviations won the nineteenth century because they were tractable with the algebra available
+                    to Gauss and Laplace, not because they described data better. Arthur Eddington argued in 1914 that
+                    averaged absolute distances matched what observers actually saw in their records, a view that
+                    returned in the twentieth century with robust statistics and again with teaching curricula, which
+                    now introduces the average absolute distance before the squared one.</p>
+
+                <p>Business adopted the same reasoning for a different motive. A buyer comparing two suppliers, a
+                    manager comparing two plants, and a finance team comparing two cohorts of accounts all need one
+                    question answered, whether a gap in averages is large relative to the noise inside each group.</p>
+
+                <h2 id="python-version">Interactive Dot Plot</h2>
+
+                <p>Both groups sit on one revenue scale. Hover a dot to read its value and its distance from its own
+                    group mean. The toggles add the two means, a band of one MAD on each side of each mean, and the 19.6
+                    gap between the means.</p>
+
+                <div id="madPlotWrap" style="margin:1.5rem 0;">
+                    <div
+                        style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:12px;font-size:15px;">
+                        <label><input type="checkbox" id="madShowMean" checked> Mean</label>
+                        <label><input type="checkbox" id="madShowBand"> One MAD band</label>
+                        <label><input type="checkbox" id="madShowGap"> Gap between means</label>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:18px;margin-bottom:8px;font-size:14px;">
+                        <span><span
+                                style="display:inline-block;width:11px;height:11px;border-radius:2px;background:#2a78d6;"></span>
+                            Adopted engine, mean 52.4, MAD 5.15</span>
+                        <span><span
+                                style="display:inline-block;width:11px;height:11px;border-radius:2px;background:#eb6834;"></span>
+                            No engine, mean 32.8, MAD 5.17</span>
+                    </div>
+                    <div id="madPlot" style="width:100%;"></div>
+                    <p id="madReadout" style="font-size:15px;min-height:1.6em;margin-top:6px;">Hover a dot for its
+                        value.</p>
+                    <noscript>
+                        <p>The dot plot needs JavaScript. The figures appear in the step by step breakdown above.</p>
+                    </noscript>
+                </div>
+
+                <p>Two readings come out of the picture. The clouds barely overlap, and each cloud is about as wide as
+                    the other, which is what the two MADs of 5.15 and 5.17 state as a number.</p>
+
+                <script>
+                    (function () {
+                        var A = [41, 67, 53, 48, 45, 60, 59, 55, 52, 52, 50, 59, 44, 49, 52];
+                        var B = [23, 33, 36, 29, 25, 43, 42, 38, 27, 25, 33, 41, 29, 33, 35];
+                        var x0 = 58, x1 = 648, vmin = 20, vmax = 70;
+                        function sx(v) { return x0 + (v - vmin) / (vmax - vmin) * (x1 - x0); }
+                        var rows = [
+                            { d: A, base: 128, c: '#2a78d6', m: 52.4, mad: 5.15, n: 'Adopted engine' },
+                            { d: B, base: 252, c: '#eb6834', m: 32.8, mad: 5.17, n: 'No engine' }
+                        ];
+                        var s = '<svg viewBox="0 0 680 310" width="100%" role="img" aria-label="Dot plots of annual revenue per account for 15 accounts with the recommendation engine, mean 52.4, and 15 without it, mean 32.8, on a shared scale from 20 to 70 thousand dollars.">';
+                        s += '<g id="madBands"></g><g id="madGap"></g>';
+                        for (var t = 20; t <= 70; t += 5) {
+                            s += '<line x1="' + sx(t) + '" y1="268" x2="' + sx(t) + '" y2="274" stroke="#999" stroke-width="1"/>';
+                            s += '<text x="' + sx(t) + '" y="290" text-anchor="middle" font-size="13" fill="#666">' + t + '</text>';
+                        }
+                        s += '<line x1="' + x0 + '" y1="268" x2="' + x1 + '" y2="268" stroke="#999" stroke-width="1"/>';
+                        rows.forEach(function (r, ri) {
+                            s += '<line x1="' + x0 + '" y1="' + r.base + '" x2="' + x1 + '" y2="' + r.base + '" stroke="#ddd" stroke-width="1"/>';
+                            s += '<text x="' + x0 + '" y="' + (r.base - 78) + '" font-size="14" fill="#444">' + r.n + '</text>';
+                            var counts = {};
+                            r.d.slice().sort(function (a, b) { return a - b; }).forEach(function (v) {
+                                counts[v] = (counts[v] || 0) + 1;
+                                var cy = r.base - 6 - (counts[v] - 1) * 12;
+                                s += '<circle class="madDot" data-g="' + ri + '" data-v="' + v + '" cx="' + sx(v) + '" cy="' + cy + '" r="5" fill="' + r.c + '" style="cursor:pointer"><title>' + v + '</title></circle>';
+                            });
+                            s += '<line class="madMean" x1="' + sx(r.m) + '" y1="' + (r.base - 92) + '" x2="' + sx(r.m) + '" y2="' + (r.base + 8) + '" stroke="' + r.c + '" stroke-width="2" stroke-dasharray="5 4"/>';
+                        });
+                        s += '<text x="' + ((x0 + x1) / 2) + '" y="308" text-anchor="middle" font-size="13" fill="#666">Annual revenue per account, thousands of dollars</text>';
+                        s += '</svg>';
+
+                        var host = document.getElementById('madPlot');
+                        host.innerHTML = s;
+                        var svg = host.querySelector('svg');
+                        var NS = 'http://www.w3.org/2000/svg';
+                        var bands = svg.querySelector('#madBands');
+                        var gap = svg.querySelector('#madGap');
+
+                        rows.forEach(function (r) {
+                            var rect = document.createElementNS(NS, 'rect');
+                            rect.setAttribute('x', sx(r.m - r.mad));
+                            rect.setAttribute('y', r.base - 92);
+                            rect.setAttribute('width', sx(r.m + r.mad) - sx(r.m - r.mad));
+                            rect.setAttribute('height', 100);
+                            rect.setAttribute('fill', r.c);
+                            rect.setAttribute('opacity', '0.14');
+                            bands.appendChild(rect);
+                        });
+
+                        var gl = document.createElementNS(NS, 'rect');
+                        gl.setAttribute('x', sx(32.8));
+                        gl.setAttribute('y', 36);
+                        gl.setAttribute('width', sx(52.4) - sx(32.8));
+                        gl.setAttribute('height', 232);
+                        gl.setAttribute('fill', '#888780');
+                        gl.setAttribute('opacity', '0.12');
+                        gap.appendChild(gl);
+                        var gt = document.createElementNS(NS, 'text');
+                        gt.setAttribute('x', (sx(32.8) + sx(52.4)) / 2);
+                        gt.setAttribute('y', 30);
+                        gt.setAttribute('text-anchor', 'middle');
+                        gt.setAttribute('font-size', '13');
+                        gt.setAttribute('fill', '#444');
+                        gt.textContent = '19.6 apart, 3.79 MADs';
+                        gap.appendChild(gt);
+
+                        function sync() {
+                            bands.style.display = document.getElementById('madShowBand').checked ? '' : 'none';
+                            gap.style.display = document.getElementById('madShowGap').checked ? '' : 'none';
+                            var v = document.getElementById('madShowMean').checked ? '' : 'none';
+                            Array.prototype.forEach.call(svg.querySelectorAll('.madMean'), function (e) { e.style.display = v; });
+                        }
+                        ['madShowMean', 'madShowBand', 'madShowGap'].forEach(function (id) {
+                            document.getElementById(id).addEventListener('change', sync);
+                        });
+
+                        var out = document.getElementById('madReadout');
+                        Array.prototype.forEach.call(svg.querySelectorAll('.madDot'), function (d) {
+                            function show() {
+                                var g = rows[+d.getAttribute('data-g')], v = +d.getAttribute('data-v');
+                                out.textContent = g.n + ', ' + v + ' thousand dollars, ' + Math.abs(v - g.m).toFixed(1) + ' from the mean of ' + g.m;
+                            }
+                            d.addEventListener('mouseenter', show);
+                            d.addEventListener('focus', show);
+                            d.addEventListener('click', show);
+                            d.addEventListener('mouseleave', function () { out.textContent = 'Hover a dot for its value.'; });
+                        });
+
+                        sync();
+                    })();
+                </script>
+
+
+                <h2 id="further-reading">Go Deeper</h2>
+
+                <div class="bannerTwitero">
+                    <h2>Conclusions</h2>
+
+                    <ol>
+                        <li> The difference between the means is 3.79 times larger than
+                            the MAD (19.6/5.17). Since 3.79 is above 2, the gap between the two groups exceeds twice the
+                            typical spread inside either group. The difference is meaningful, and the engine could be
+                            associated with greater revenue potential. The distance between the means exceeds twice the
+                            typical spread inside either group, so the difference in revenue is real rather than noise.
+                            The engine is one candidate explanation.</li>
+                            <br
+                        <li>Now, suppose the adopters had returned the same mean of 52.4 but with a MAD of 10 instead of
+                            5.15. The gap between the means would stay at 19.6 and the separation would fall to 1.96
+                            MADs, below the threshold. The two clouds of dots would overlap, with several adopters
+                            landing inside the range of accounts that never installed the engine. The conclusion would
+                            then read differently. The engine would show no group level association with higher revenue,
+                            and the firm would have to explain why some adopters sit near the top of the scale and
+                            others near the bottom before funding the next release of the engine. Nothing about the gap
+                            in dollars changed. What changed is that the gap no longer stands out against the variation
+                            inside the groups.</li>
+                    </ol>
+
+                </div>
+
+                    <ul>
+                        <li><a class="class2"
+                                href="https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/other-measures-of-spread/a/mean-absolute-deviation-mad-review"
+                                target="_blank" rel="noopener">Khan Academy — Mean Absolute Deviation</a></li>
+                        <li><a class="class2" href="https://mathworld.wolfram.com/MeanDeviation.html" target="_blank"
+                                rel="noopener">Wolfram MathWorld — Mean Deviation</a></li>
+                        <li><a class="class2"
+                                href="https://math.stackexchange.com/questions/tagged/descriptive-statistics"
+                                target="_blank" rel="noopener">Mathematics Stack Exchange — Descriptive Statistics</a>
+                        </li>
+                    </ul>
+
+                    <span id="insight"></span>
+
+                    <div itemtype="backstory" class="author">
+                        <h2>Bibliographic Information</h2>
+                        <span>Author: <a class="class2" href="" itemprop="author">C. L. Palacios</a>,</span>
+                        <time itemprop="datePublished">
+                            <span itemtype="datePublished">December 11, 2026</span>
+                            | <span itemtype="wordCount">free</span>
+                        </time> | <span itemtype="isAccessibleForFree">Open Access</span>
+                        | <span itemtype="isBasedOn">Sources: CL Palacios</span> |
+                        <span id="comments" itemtype="keywords">Sources: Original problem solving</span>
+                    </div>
+
+                    <div id="recommended"></div>
+
+            </article>
+        </div>
+
+        <div id="us-content_strap_tecnology"></div>
+        <script src="/js/us-content_strap_tecnology.js"></script>
+
+    </main>
+
+    <footer class="contenedorFooter" id="us-footer"></footer>
+    <div class="copyRights" id="copyRights"></div>
+    <script src="/js/us-footer.js"></script>
+
+</body>
+<script src="/js/us-shareInFlex.js"></script>
+<script src="/js/before_body_scripts.js"></script>
+
+</html>
